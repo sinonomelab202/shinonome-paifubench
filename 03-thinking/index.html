@@ -131,29 +131,29 @@
             <tr>
               <td><strong>3-1. <code>?</code> マスキング ＆「見かけ残り vs 実山」の二段表示</strong></td>
               <td>情報の「確定性」には濃淡があり、自手を中心に同心円状に霧が濃くなり巡目や副露とともに変化する。</td>
-              <td class="col-center"><span class="tag-free">FREE</span> <span class="tag-full">FULL</span></td>
+              <td class="col-center"><span class="tag-free">FREE</span> <span class="tag-standard">STANDARD</span> <span class="tag-pro">PRO</span></td>
             </tr>
             <tr>
               <td><strong>3-2. 静的解析（目）と、AI打牌・LLM思考（頭脳）の分離表示</strong></td>
               <td>「計算できる範囲」と「計算が追いつかない範囲」を分けて扱い、計算資源が追いつかない領域は不足度合いに応じて方針や枝刈りで考える。</td>
-              <td class="col-center"><span class="tag-free">FREE</span> <span class="tag-full">FULL</span><br><span class="note-text">（LLM連携はFULL）</span></td>
+              <td class="col-center"><span class="tag-free">FREE</span> <span class="tag-standard">STANDARD</span> <span class="tag-pro">PRO</span><br><span class="note-text">（LLM連携はPRO）</span></td>
             </tr>
             <tr>
               <td><strong>3-3. 全28役の複合向聴数 ＆ 向聴差（ΔS）表示</strong></td>
               <td>判断の個性は近い1向聴より、遠い3〜4向聴からの変化幅に現れる。</td>
-              <td class="col-center"><span class="tag-free">FREE</span> <span class="tag-full">FULL</span></td>
+              <td class="col-center"><span class="tag-free">FREE</span> <span class="tag-standard">STANDARD</span> <span class="tag-pro">PRO</span></td>
             </tr>
             <tr>
               <td><strong>3-4. 一局IF反復（別ツモで打ち直す）</strong></td>
               <td>1回だけの実戦結果（N=1）から離れないと判断の良し悪しは測れない。</td>
-              <td class="col-center"><span class="tag-full">FULL</span></td>
+              <td class="col-center"><span class="tag-standard">STANDARD</span> <span class="tag-pro">PRO</span></td>
             </tr>
           </tbody>
         </table>
       </div>
 
       <!-- 3-1 -->
-      <h3>3-1. <code>?</code> マスキング ＆「見かけ残り vs 実山」の二段表示 <span class="tag-free">FREE</span> <span class="tag-full">FULL</span></h3>
+      <h3>3-1. <code>?</code> マスキング ＆「見かけ残り vs 実山」の二段表示 <span class="tag-free">FREE</span> <span class="tag-standard">STANDARD</span> <span class="tag-pro">PRO</span></h3>
       <div class="callout callout-navy">
         <p class="callout-title">牌理の仮説：情報の確定性には濃淡がある</p>
         <p>
@@ -184,7 +184,7 @@
       </ul>
 
       <!-- 3-2 -->
-      <h3>3-2. 静的解析（目）と、AI打牌・LLM思考（頭脳）の分離表示 <span class="tag-free">FREE</span> <span class="tag-full">FULL</span></h3>
+      <h3>3-2. 静的解析（目）と、AI打牌・LLM思考（頭脳）の分離表示 <span class="tag-free">FREE</span> <span class="tag-standard">STANDARD</span> <span class="tag-pro">PRO</span></h3>
       <div class="callout callout-navy">
         <p class="callout-title">牌理の仮説：「計算できる範囲」と「計算が追いつかない範囲」を分けて扱う</p>
         <p>
@@ -193,15 +193,15 @@
       </div>
       <ul>
         <li>
-          <strong>機械の「目」（静的解析パネル：<span class="tag-free">FREE</span> <span class="tag-full">FULL</span> 共通）</strong>：向聴数、受入の種類と枚数、見え切り・空聴の警告、3色ハイライト、日本語理由バッジ、押し引きメーター、守備安全度といった「136枚から決定論的に数えられる事実」をリアルタイムに提示します。人間が卓上でやりがちな数え間違いや見落としを機械の「目」に任せることで、脳のメモリを方針判断のために空ける役割です。
+          <strong>機械の「目」（静的解析パネル：<span class="tag-free">FREE</span> <span class="tag-standard">STANDARD</span> <span class="tag-pro">PRO</span> 共通）</strong>：向聴数、受入の種類と枚数、見え切り・空聴の警告、3色ハイライト、日本語理由バッジ、押し引きメーター、守備安全度といった「136枚から決定論的に数えられる事実」をリアルタイムに提示します。人間が卓上でやりがちな数え間違いや見落としを機械の「目」に任せることで、脳のメモリを方針判断のために空ける役割です。
         </li>
         <li>
-          <strong>人間やAIの「頭脳」（内蔵線形AI・外部LLM連携 <span class="tag-full">FULL</span>）</strong>：数値だけでは決め切れない押し引きの方針・他家の進行読み・局面全体のストーリーは「頭脳」の領域です。本ツールでは、外部LLM連携（Mode 2 等）でも他家読み（<code>opponentRead</code>）と打牌理由（<code>reason</code>）を分離して出力させ、「何を根拠にそう読んだか」「その上でなぜこの牌を選んだか」を自分の思考と突き合わせやすい形で並べます。
+          <strong>人間やAIの「頭脳」（内蔵線形AI <span class="tag-standard">STANDARD</span> <span class="tag-pro">PRO</span>・外部LLM連携 <span class="tag-pro">PRO</span>）</strong>：数値だけでは決め切れない押し引きの方針・他家の進行読み・局面全体のストーリーは「頭脳」の領域です。本ツールでは、外部LLM連携（Mode 2 等）でも他家読み（<code>opponentRead</code>）と打牌理由（<code>reason</code>）を分離して出力させ、「何を根拠にそう読んだか」「その上でなぜこの牌を選んだか」を自分の思考と突き合わせやすい形で並べます。
         </li>
       </ul>
 
       <!-- 3-3 -->
-      <h3>3-3. 全28役の複合向聴数 ＆ 向聴差（ΔS）表示 <span class="tag-free">FREE</span> <span class="tag-full">FULL</span></h3>
+      <h3>3-3. 全28役の複合向聴数 ＆ 向聴差（ΔS）表示 <span class="tag-free">FREE</span> <span class="tag-standard">STANDARD</span> <span class="tag-pro">PRO</span></h3>
       <div class="callout callout-navy">
         <p class="callout-title">牌理の仮説：判断の個性は、遠い3〜4向聴からの変化幅に現れる</p>
         <p>
@@ -221,7 +221,7 @@
       </ul>
 
       <!-- 3-4 -->
-      <h3>3-4. 一局IF反復（別ツモで打ち直す） <span class="tag-full">FULL</span></h3>
+      <h3>3-4. 一局IF反復（別ツモで打ち直す） <span class="tag-standard">STANDARD</span> <span class="tag-pro">PRO</span></h3>
       <div class="callout callout-navy">
         <p class="callout-title">牌理の仮説：1回だけの実戦結果（N=1）から離れないと判断の良し悪しは測れない</p>
         <p>
@@ -256,7 +256,7 @@
         </li>
         <li>
           <strong>一局IF反復や外部LLM（頭脳）と突き合わせる</strong><br>
-          迷った局面や結果にモヤモヤが残った局は、<span class="ui-label">🔁 同山</span> や <span class="ui-label">🎲 別ツモで打ち直す（IF）</span> <span class="tag-full">FULL</span> で別展開を体感したり、外部LLM連携や解説プロンプト（頭脳）の視点と比較したりして、自分の判断軸を言語化・更新していきます。
+          迷った局面や結果にモヤモヤが残った局は、<span class="ui-label">🔁 同山</span> や <span class="ui-label">🎲 別ツモで打ち直す（IF）</span> <span class="tag-standard">STANDARD</span> <span class="tag-pro">PRO</span> で別展開を体感したり、外部LLM連携 <span class="tag-pro">PRO</span> や解説プロンプト（頭脳）の視点と比較したりして、自分の判断軸を言語化・更新していきます。
         </li>
       </ol>
 
@@ -284,7 +284,7 @@
 
   <footer class="site-footer">
     <div class="footer-inner">
-      <p class="footer-credit">制作・著作：東雲研究所 チームサカモト / 東雲六字（しののめ むつき / Shinonome Mutsuki）</p>
+      <p class="footer-credit">制作・著作：東雲研究所 チームサカモト / 東雲六字（しののめ むつき / Shinonome Mutsuki）｜v3.30</p>
       <p class="footer-links">
         <a href="../index.html">トップ</a>
         <a href="../00-intro/index.html">0.はじめて</a>

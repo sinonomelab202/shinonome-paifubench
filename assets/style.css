@@ -634,13 +634,27 @@ tbody tr:nth-child(even) {
   white-space: nowrap;
 }
 
-.tag-full {
+.tag-full,
+.tag-standard {
   display: inline-block;
   font-size: 0.74rem;
   font-weight: 700;
   color: var(--navy);
   background-color: var(--surface-navy);
   border: 1px solid #c5d4e6;
+  border-radius: 4px;
+  padding: 0.05rem 0.38rem;
+  vertical-align: middle;
+  margin-left: 0.25rem;
+}
+
+.tag-pro {
+  display: inline-block;
+  font-size: 0.74rem;
+  font-weight: 700;
+  color: #8a5200;
+  background-color: #fdf4e3;
+  border: 1px solid #e8ce9c;
   border-radius: 4px;
   padding: 0.05rem 0.38rem;
   vertical-align: middle;
@@ -660,10 +674,17 @@ tbody tr:nth-child(even) {
   margin-left: 0.25rem;
 }
 
-/* ---------- 定義リスト・2カラム情報 ---------- */
+/* ---------- 定義リスト・2カラム/3カラム情報 ---------- */
 .info-grid {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.9rem;
+  margin: 1rem 0 1.4rem;
+}
+
+.info-grid-3 {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 0.9rem;
   margin: 1rem 0 1.4rem;
 }
@@ -884,7 +905,8 @@ tbody tr:nth-child(even) {
   }
 
   .card-grid,
-  .info-grid {
+  .info-grid,
+  .info-grid-3 {
     grid-template-columns: 1fr;
   }
 

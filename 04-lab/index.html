@@ -123,11 +123,11 @@
         </li>
         <li>
           <strong>AIの「頭脳」と比較</strong><br>
-          本ツールの外部LLM連携（Mode 2 / セカンドオピニオン <span class="tag-full">FULL</span>）や、次節の「1局面解説プロンプト」を使って、方針別の選択肢比較や他家読み（<code>opponentRead</code> / <code>reason</code>）を引き出し、自分の思考と突き合わせます。
+          本ツールの外部LLM連携（Mode 2 / セカンドオピニオン <span class="tag-pro">PRO</span>）や、次節の「1局面解説プロンプト」を使って、方針別の選択肢比較や他家読み（<code>opponentRead</code> / <code>reason</code>）を引き出し、自分の思考と突き合わせます。
         </li>
         <li>
           <strong>人間へのフィードバック</strong><br>
-          AIの言葉を鵜呑みにせず、「自分の見落としていた判断軸は何か」「逆にAIが軽視していた場況や点況は何か」を1〜2行で言語化し、必要なら <span class="ui-label">🎲 IF別ツモ</span> <span class="tag-full">FULL</span> で別展開を打ち直して検証します。
+          AIの言葉を鵜呑みにせず、「自分の見落としていた判断軸は何か」「逆にAIが軽視していた場況や点況は何か」を1〜2行で言語化し、必要なら <span class="ui-label">🎲 IF別ツモ</span> <span class="tag-standard">STANDARD</span> <span class="tag-pro">PRO</span> で別展開を打ち直して検証します。
         </li>
       </ol>
 
@@ -235,7 +235,7 @@ round: E1 | honba: 0 | kyotaku: 0 | dora: 5p | scores: 25000,25000,25000,25000 |
             <tr>
               <td class="col-nowrap"><strong>① 粗結合文字列</strong></td>
               <td>Spec v1.2<br><span class="note-text">（1局＝1行 <code>|</code> 区切り）</span></td>
-              <td>人間が読んで直接編集しやすく、外部AIチャットとの入出力にも強いプレーンテキスト形式。改行（<code>\n</code>）で複数局を並べた <code>.txt</code> バッチ読込（FULL）にも対応します。</td>
+              <td>人間が読んで直接編集しやすく、外部AIチャットとの入出力にも強いプレーンテキスト形式。改行（<code>\n</code>）で複数局を並べた <code>.txt</code> バッチ読込（STANDARD / PRO）にも対応します。</td>
             </tr>
             <tr>
               <td class="col-nowrap"><strong>② 単局シード</strong></td>
@@ -245,12 +245,12 @@ round: E1 | honba: 0 | kyotaku: 0 | dora: 5p | scores: 25000,25000,25000,25000 |
             <tr>
               <td class="col-nowrap"><strong>③ 何切る出題シード</strong></td>
               <td><code>#QZ1-...</code></td>
-              <td>1打回答式の何切る問題を出題するための共有形式。回答するまでヒント・正解・解説をロックするネタバレ防止仕様を備えます（作成はFULL、回答はFREE/FULL共通）。</td>
+              <td>1打回答式の何切る問題を出題するための共有形式。回答するまでヒント・正解・解説をロックするネタバレ防止仕様を備えます（作成はPRO、回答は全版共通）。</td>
             </tr>
             <tr>
               <td class="col-nowrap"><strong>④ 視点マスク済みJSON</strong></td>
               <td>JSONファイル / ペイロード</td>
-              <td>FULL版のローカル保存庫バックアップ（エクスポート／インポート）および外部LLM連携時の構造化ペイロードとして使用します。</td>
+              <td>STANDARD / PRO版のローカル保存庫バックアップ（エクスポート／インポート）およびPRO版の外部LLM連携時の構造化ペイロードとして使用します。</td>
             </tr>
           </tbody>
         </table>
@@ -328,7 +328,7 @@ round: E1 | honba: 0 | kyotaku: 0 | dora: 5p | scores: 25000,25000,25000,25000 |
           <strong>AI生成牌譜の著作権と「研究パッケージ」の考え方</strong>：内蔵AIやLLMの対局・検討から生成された単なる牌の並び（データ配列）そのものを独占的に囲い込むのではなく、人間が選んだ局面・設問・解説・構成といった創作的な編集やコメントを伴う<strong>「研究パッケージ」</strong>として価値を扱う考え方を推奨しています。
         </li>
         <li>
-          <strong>外部LLM送信同意とAPIキー保存範囲</strong>：外部・ローカルLLM連携はFULL版における任意のオプトイン機能であり、初回利用時に送信同意を確認します。送信プロンプト・静止画・APIキーは開発元サーバーへ一切収集されず、利用者ブラウザ内から指定先への直接通信で完結します（APIキーは既定でメモリ保持のみ／明示オプトイン時のみ端末の <code>localStorage</code> に保存、ログ・JSON出力には非混入）。
+          <strong>外部LLM送信同意とAPIキー保存範囲</strong>：外部・ローカルLLM連携はPRO版における任意のオプトイン機能であり、初回利用時に送信同意を確認します。送信プロンプト・静止画・APIキーは開発元サーバーへ一切収集されず、利用者ブラウザ内から指定先への直接通信で完結します（APIキーは既定でメモリ保持のみ／明示オプトイン時のみ端末の <code>localStorage</code> に保存、ログ・JSON出力には非混入）。
         </li>
         <li>
           <strong>無保証（AS-IS）および第三者モデルの免責</strong>：本アプリは現状有姿（AS-IS）で提供され、計算結果・手役評価・AI出力・保存データの正確性・完全性・特定目的への適合性について一切保証しません。また、利用者が接続・使用する第三者製AIモデル（商用API・ローカルLLM・カスタムモデル等）の商用利用可否・クレジット表記義務・利用規約の遵守は、すべて利用者自身の責任において各提供元のライセンス条件に従うものとします。
@@ -338,7 +338,7 @@ round: E1 | honba: 0 | kyotaku: 0 | dora: 5p | scores: 25000,25000,25000,25000 |
 
     <!-- ============================================================ -->
     <section id="sec-6">
-      <h2>6. クレジット ＆ 入手案内</h2>
+      <h2>6. クレジット ＆ 入手案内（v3.30）</h2>
 
       <div class="callout">
         <p class="callout-title">クレジット・著作権表記</p>
@@ -347,7 +347,7 @@ round: E1 | honba: 0 | kyotaku: 0 | dora: 5p | scores: 25000,25000,25000,25000 |
         </p>
       </div>
 
-      <div class="info-grid">
+      <div class="info-grid-3">
         <div class="info-box">
           <h4>無料Web版（FREE）</h4>
           <p>
@@ -359,12 +359,22 @@ round: E1 | honba: 0 | kyotaku: 0 | dora: 5p | scores: 25000,25000,25000,25000 |
         </div>
 
         <div class="info-box">
-          <h4>オフライン完全版（FULL）</h4>
+          <h4>STANDARD 版（一般向け・1,000円）</h4>
           <p>
-            一局IF反復・東風/半荘・盤面エディタ＆<code>QZ1-</code>何切る出題・相手AI詳細カスタム＆外部/ローカルLLM連携・ローカル保存庫を備えた完全オフライン単一HTML（買い切り500円）。
+            東風/半荘ライブ対局・AIアドバイス＆1打振り返り・一局IF反復・ローカル戦績＆保存庫・相手AI設定（Lv.1〜Lv.3.5）を備えた完全オフライン単一HTML（買い切り1,000円）。
           </p>
           <p>
-            <a class="btn btn-secondary" href="https://sinonomelab202.booth.pm/items/9221572" target="_blank" rel="noopener noreferrer">▶ BOOTH 配布ページをひらく</a>
+            <a class="btn btn-secondary" href="https://sinonomelab202.booth.pm/items/9270903" target="_blank" rel="noopener noreferrer">▶ STANDARD版 BOOTH ページ</a>
+          </p>
+        </div>
+
+        <div class="info-box">
+          <h4>PRO 版（研究フルパッケージ・3,000円）</h4>
+          <p>
+            盤面エディタ（<code>?</code>対応）＆<code>QZ1-</code>何切る作問・外部/ローカルLLM連携・JSONマクロ・Spec v1.2を備えたPRO本体＋STANDARD版同梱の完全版（買い切り3,000円）。
+          </p>
+          <p>
+            <a class="btn btn-secondary" href="https://sinonomelab202.booth.pm/items/9221572" target="_blank" rel="noopener noreferrer">▶ PRO版 BOOTH ページ</a>
           </p>
         </div>
       </div>
@@ -384,7 +394,7 @@ round: E1 | honba: 0 | kyotaku: 0 | dora: 5p | scores: 25000,25000,25000,25000 |
 
   <footer class="site-footer">
     <div class="footer-inner">
-      <p class="footer-credit">制作・著作：東雲研究所 チームサカモト / 東雲六字（しののめ むつき / Shinonome Mutsuki）</p>
+      <p class="footer-credit">制作・著作：東雲研究所 チームサカモト / 東雲六字（しののめ むつき / Shinonome Mutsuki）｜v3.30</p>
       <p class="footer-links">
         <a href="../index.html">トップ</a>
         <a href="../00-intro/index.html">0.はじめて</a>
