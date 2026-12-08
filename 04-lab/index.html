@@ -27,7 +27,7 @@
     <span class="book-label">第4冊</span>
     <h1 class="page-title">実験室・技術資料</h1>
     <p class="page-lead">
-      本ツールの設計背景コラム、人間思考×AI思考のスパーリング手法、すぐコピーして使える外部LLM向け実務プロンプト集、Core Protocol Spec v1.2 の概要、およびデータ4分類と利用マナーをまとめた技術・運用資料です。
+      本ツールの設計背景コラム、人間思考×AI思考のスパーリング手法、外部AI・ローカルLLM向け実務プロンプト集、Core Protocol Spec v1.2 の概要、データ4分類と利用マナーに加え、<strong>LAB 購入前の試食 4 点（技術資料5本目次・短抜粋・23万件検証実績・EULA補遺 OK/NG 境界）</strong>をまとめた技術・運用資料です。
     </p>
 
     <nav class="toc" aria-label="目次">
@@ -38,7 +38,8 @@
         <li><a href="#sec-3">実務プロンプト集（外部AI・ローカルLLM連携用）</a></li>
         <li><a href="#sec-4">データ4形式とオープン規格（Core Protocol Spec v1.2 概要）</a></li>
         <li><a href="#sec-5">データの4分類・権利帰属と利用マナー</a></li>
-        <li><a href="#sec-6">クレジット ＆ 入手案内</a></li>
+        <li><a href="#sec-lab-preview">LAB 試食ガイド（購入前チェック 4 点の線引き）</a></li>
+        <li><a href="#sec-7">クレジット ＆ 入手案内（FREE / LAB）</a></li>
       </ol>
     </nav>
 
@@ -123,13 +124,21 @@
         </li>
         <li>
           <strong>AIの「頭脳」と比較</strong><br>
-          本ツールの外部LLM連携（Mode 2 / セカンドオピニオン <span class="tag-pro">PRO</span>）や、次節の「1局面解説プロンプト」を使って、方針別の選択肢比較や他家読み（<code>opponentRead</code> / <code>reason</code>）を引き出し、自分の思考と突き合わせます。
+          本ツールの外部LLM連携（Mode 2 / 4者AI観戦 / 1局面解説 / セカンドオピニオン <span class="tag-lab">LAB</span>）や、次節の「1局面解説プロンプト」を使って、方針別の選択肢比較や他家読み（<code>opponentRead</code> / <code>reason</code>）を引き出し、自分の思考と突き合わせます。
         </li>
         <li>
           <strong>人間へのフィードバック</strong><br>
-          AIの言葉を鵜呑みにせず、「自分の見落としていた判断軸は何か」「逆にAIが軽視していた場況や点況は何か」を1〜2行で言語化し、必要なら <span class="ui-label">🎲 IF別ツモ</span> <span class="tag-standard">STANDARD</span> <span class="tag-pro">PRO</span> で別展開を打ち直して検証します。
+          AIの言葉を鵜呑みにせず、「自分の見落としていた判断軸は何か」「逆にAIが軽視していた場況や点況は何か」を1〜2行で言語化し、必要なら <span class="ui-label">🎲 IF別ツモ</span> <span class="tag-free">FREE</span> <span class="tag-lab">LAB</span> で別展開を打ち直して検証します。
         </li>
       </ol>
+
+      <div class="callout callout-navy">
+        <p class="callout-title">外部／ローカル LLM 連携の既定モデルと API キー運用（LAB フル版）</p>
+        <p>
+          静的解析・内蔵線形AI・一局IF反復・ローカル保存庫は <strong>API 不要・完全オフライン</strong> で動作します。外部 LLM 連携を使う場合のみ、代表3社（Google Gemini 既定 <code>gemini-3.5-flash-lite</code> ／ OpenAI 既定 <code>gpt-6-luna</code> ／ Anthropic 既定 <code>claude-haiku-5-5</code>）または OpenAI 互換ローカル LLM（Ollama 等）から接続先を選択できます。<br>
+          クラウド API キーは<strong>月額チャット契約とは別枠の従量課金</strong>となるため、Gemini 無料枠や $5〜$10 程度の<strong>前払い＋自動チャージ OFF（上限ロック）</strong>での運用を推奨します。入力した API キーはブラウザ内で完結し、制作者側へ送信されることはありません。
+        </p>
+      </div>
 
       <h3>2-3. 「1局面主軸」と「転換点抽出」の切り分け</h3>
       <p>
@@ -235,7 +244,7 @@ round: E1 | honba: 0 | kyotaku: 0 | dora: 5p | scores: 25000,25000,25000,25000 |
             <tr>
               <td class="col-nowrap"><strong>① 粗結合文字列</strong></td>
               <td>Spec v1.2<br><span class="note-text">（1局＝1行 <code>|</code> 区切り）</span></td>
-              <td>人間が読んで直接編集しやすく、外部AIチャットとの入出力にも強いプレーンテキスト形式。改行（<code>\n</code>）で複数局を並べた <code>.txt</code> バッチ読込（STANDARD / PRO）にも対応します。</td>
+              <td>人間が読んで直接編集しやすく、外部AIチャットとの入出力にも強いプレーンテキスト形式（副露の正準例：<code>pon:666p(1)</code>）。改行（<code>\n</code>）で複数局を並べた <code>.txt</code> バッチ読込（LAB）にも対応します。</td>
             </tr>
             <tr>
               <td class="col-nowrap"><strong>② 単局シード</strong></td>
@@ -245,12 +254,12 @@ round: E1 | honba: 0 | kyotaku: 0 | dora: 5p | scores: 25000,25000,25000,25000 |
             <tr>
               <td class="col-nowrap"><strong>③ 何切る出題シード</strong></td>
               <td><code>#QZ1-...</code></td>
-              <td>1打回答式の何切る問題を出題するための共有形式。回答するまでヒント・正解・解説をロックするネタバレ防止仕様を備えます（作成はPRO、回答は全版共通）。</td>
+              <td>1打回答式の何切る問題を出題するための共有形式。回答するまでヒント・正解・解説をロックするネタバレ防止仕様を備えます（作成は LAB フル版、回答は FREE / LAB 共通）。</td>
             </tr>
             <tr>
               <td class="col-nowrap"><strong>④ 視点マスク済みJSON</strong></td>
               <td>JSONファイル / ペイロード</td>
-              <td>STANDARD / PRO版のローカル保存庫バックアップ（エクスポート／インポート）およびPRO版の外部LLM連携時の構造化ペイロードとして使用します。</td>
+              <td>LAB のローカル保存庫バックアップ（エクスポート／インポート）および LAB フル版の外部／ローカルLLM連携時の構造化ペイロード（<code>mjsim.agent-context.v1</code> 等）として使用します。</td>
             </tr>
           </tbody>
         </table>
@@ -328,7 +337,7 @@ round: E1 | honba: 0 | kyotaku: 0 | dora: 5p | scores: 25000,25000,25000,25000 |
           <strong>AI生成牌譜の著作権と「研究パッケージ」の考え方</strong>：内蔵AIやLLMの対局・検討から生成された単なる牌の並び（データ配列）そのものを独占的に囲い込むのではなく、人間が選んだ局面・設問・解説・構成といった創作的な編集やコメントを伴う<strong>「研究パッケージ」</strong>として価値を扱う考え方を推奨しています。
         </li>
         <li>
-          <strong>外部LLM送信同意とAPIキー保存範囲</strong>：外部・ローカルLLM連携はPRO版における任意のオプトイン機能であり、初回利用時に送信同意を確認します。送信プロンプト・静止画・APIキーは開発元サーバーへ一切収集されず、利用者ブラウザ内から指定先への直接通信で完結します（APIキーは既定でメモリ保持のみ／明示オプトイン時のみ端末の <code>localStorage</code> に保存、ログ・JSON出力には非混入）。
+          <strong>外部LLM送信同意とAPIキー保存範囲</strong>：外部・ローカルLLM連携は LAB フル版における任意のオプトイン機能であり、初回利用時に送信同意を確認します。API キーは月額チャット契約とは別枠（Gemini 無料枠や $5〜$10 前払い＋自動チャージ OFF 推奨）で各自ご用意ください。送信プロンプト・静止画・APIキーは開発元サーバーへ一切収集されず、利用者ブラウザ内から指定先への直接通信で完結します（APIキーは既定でメモリ保持のみ／明示オプトイン時のみ端末の <code>localStorage</code> に保存、ログ・JSON出力には非混入）。
         </li>
         <li>
           <strong>無保証（AS-IS）および第三者モデルの免責</strong>：本アプリは現状有姿（AS-IS）で提供され、計算結果・手役評価・AI出力・保存データの正確性・完全性・特定目的への適合性について一切保証しません。また、利用者が接続・使用する第三者製AIモデル（商用API・ローカルLLM・カスタムモデル等）の商用利用可否・クレジット表記義務・利用規約の遵守は、すべて利用者自身の責任において各提供元のライセンス条件に従うものとします。
@@ -337,8 +346,230 @@ round: E1 | honba: 0 | kyotaku: 0 | dora: 5p | scores: 25000,25000,25000,25000 |
     </section>
 
     <!-- ============================================================ -->
-    <section id="sec-6">
-      <h2>6. クレジット ＆ 入手案内（v3.30）</h2>
+    <section id="sec-lab-preview">
+      <h2>6. LAB 試食ガイド（購入前チェック 4 点の線引き）</h2>
+      <p>
+        『東雲牌譜ベンチ LAB』は、オフライン単一 HTML 2 本（全機能版 <code>mahjong_analyzer_pro.html</code> ＋ 普段打ちスッキリ版 <code>mahjong_analyzer_standard.html</code>）、Node.js 直叩き用の依存ゼロ純粋コア（<code>core/core_engine.js</code>・約 2.8 万行・HTML 内蔵コアと SHA-256 完全一致）、最小起動サンプル（<code>core/sample_headless.mjs</code>）、AI 技術資料 5 本（<code>01</code>〜<code>05</code>）、および専用 EULA 補遺をまとめた単一 ZIP オールインパックです。
+      </p>
+      <p>
+        技術資料の全文を Web 公開せず、購入前の判断材料（試食）として<strong>以下の 4 点だけ</strong>を明確に線引きして提示します。
+      </p>
+
+      <!-- 試食1 -->
+      <h3>6-1. 【試食①】収録技術資料 5 本（<code>01</code>〜<code>05</code>）の見出し・目次リスト</h3>
+      <p>
+        お手元の AI（Gemini / Claude 等）へ全 2.8 万行を読ませずに正確な検証スクリプトや監査を回せるよう、役割別に 5 本の Markdown 資料へ整理しています。
+      </p>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>ファイル名</th>
+              <th>役割と収録セクション見出し（網羅範囲）</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td class="col-nowrap"><code>docs/01_API_REFERENCE.md</code><br><span class="note-text">純粋コア道具箱 API 目次</span></td>
+              <td>
+                1. クイックスタート（ヘッドレス初期化） ／ 2. 基礎規約（牌ID <code>0..33</code>・赤5・座席座標・32bitルールプリセット・連風牌4符） ／ 3. 中核API目次（7カテゴリ：状態・読込出力・ルール・向聴/点数・線形AI/視点マスクJSON・対局/IF・マクロ/リプレイ） ／ 4. 主要エクスポート定数一覧 ／ 5. 最小起動サンプル（<code>core/sample_headless.mjs</code>） ／ 6. CLI運用の実践ヒント（<code>worker_threads</code> 並列化・I/O直列制御・宣言的マクロとの切り分け）
+              </td>
+            </tr>
+            <tr>
+              <td class="col-nowrap"><code>docs/02_DESIGN_AND_PITFALLS.md</code><br><span class="note-text">設計備忘録 ＆ 地雷マップ</span></td>
+              <td>
+                序章（立ち位置・サポート境界・誠実な留保） ／ 第1章（決定論コア8割×確率的AI2割・責務分離とハレーション制御・顕微鏡×道具箱とエアギャップ） ／ 第2章（全28役複合向聴数とΔS・Lv.0〜3.5直交分離・3段階の注目モード・線形予測の限界） ／ 第3章（不完全情報データ工学・難読化 vs 欠落化・4大データ地雷と7段階 Fail-Fast 検閲） ／ 第4章（AI時代の品質監査「サニワ」・2種類の85点の嘘：隠れ近似の摘発と実行時LLMのもっともらしい嘘の仕分け） ／ 第5章（LLM連携の現在地・意図的ブレーキ・実装済み／未着手研究マトリクス）
+              </td>
+            </tr>
+            <tr>
+              <td class="col-nowrap"><code>docs/03_LLM_CONTEXT_PACK.md</code><br><span class="note-text">AI投入用 不変契約パック</span></td>
+              <td>
+                1. アーキテクチャ境界（責務分離・CLI道具箱×GUI顕微鏡） ／ 2. 数理・牌理・線形AI契約（複合向聴・固有仕様・Lv.0〜3.5・注目制御） ／ 3. 不完全情報データ工学・イベントリプレイ・4大防護壁（MUST） ／ 4. LLM連携ガード（6項目）・推論出力契約・現在地仕分け ／ 5. 品質保証原則 ＆ LABライセンス境界（AI誤提案防止） ／ 6. 禁止事項総覧（Anti-Patterns: MUST NOT） ／ 7. 即興スクリプト・監査投入用 最小プロンプト雛形（雛形A：CLI作成用／雛形B：監査用）
+              </td>
+            </tr>
+            <tr>
+              <td class="col-nowrap"><code>docs/04_MJAI_BRIDGE_NOTES.md</code><br><span class="note-text">外部OSS住み分け・MJAI・23万件実績</span></td>
+              <td>
+                1. 既存麻雀OSS・高速RL環境との住み分け ＆ 処理速度の現実ライン・Rust/C++移植地図 ／ 2. <code>mjsim.event-log.v1</code> ➔ MJAI 片方向マッピング仕様と4つの落とし穴 ／ 3. 独立2大ライブラリとの 230,000 ケース・クロスチェック確定実績（代表証拠ケース・満貫以上タイブレーク注記） ／ 4. 他ライブラリ接続・比較時の事前チェックリスト ＆ 付録（MJAI系ローカルDL接合メモ）
+              </td>
+            </tr>
+            <tr>
+              <td class="col-nowrap"><code>docs/05_BENCHMARK_LOG.md</code><br><span class="note-text">実機LLM疎通・稼働境界ログ</span></td>
+              <td>
+                1. 検証目的と対象 ／ 2. 実測環境 ／ 3. モデル・窓口別の実測結果サマリ ＆ 実機で確認された4つの安全防護動作 ／ 4. 物理ボトルネック分析（純CPU推論のメモリ帯域律速）と実用ラインの参考目安 ／ 5. アーキテクチャ上の結論 ／ 6. 追記：モデル自動転送仕様と LAB 配布版既定モデル（<code>gemini-3.5-flash-lite</code> 等）の整合
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <!-- 試食2 -->
+      <h3>6-2. 【試食②】実物サンプル短抜粋（<code>01</code>〜<code>04</code> から各 1 セクション抜粋）</h3>
+      <p>
+        資料の書きぶりと技術密度を確認いただくため、<code>01</code>〜<code>04</code> の各資料から代表箇所を短く抜粋します。
+      </p>
+
+      <div class="info-grid">
+        <div class="info-box">
+          <h4>① <code>01_API_REFERENCE.md</code>（§1 クイックスタート抜粋）</h4>
+          <p class="note-text">npm install 不要・引数なしで複数独立インスタンスを即起動。</p>
+          <pre><code>// ESM (.mjs) 最小初期化
+import { createRequire } from 'node:module';
+const require = createRequire(import.meta.url);
+const { createMahjongCoreEngine } = require('./core/core_engine.js');
+const core = createMahjongCoreEngine();</code></pre>
+        </div>
+
+        <div class="info-box">
+          <h4>② <code>02_DESIGN_AND_PITFALLS.md</code>（§3-2 地雷②抜粋）</h4>
+          <p class="note-text">神視点と一者公開視点の混線（透視リーク）を構造で遮断。</p>
+          <p>
+            枚数集計を完全に2系統へ分離します。不明牌を配る・山を積む処理は全配置牌を136枚から引く<strong>「神視点（物理山プール）」</strong>で物理保存則を守り、打牌解析・受入計算・AI判断では<strong>「一者公開視点（自席手牌・全河・全副露・表ドラ表示牌のみを減算）」</strong>だけを独立関数で算出し、他家の非公開手牌を1ビットも参照させません（オープンリーチ <code>**</code> のみ明示例外）。
+          </p>
+        </div>
+
+        <div class="info-box">
+          <h4>③ <code>03_LLM_CONTEXT_PACK.md</code>（§3.2 4大防護壁抜粋）</h4>
+          <p class="note-text">コーディング AI へそのまま渡せる不変契約フォーマット。</p>
+          <ul>
+            <li><strong>Wall 1（Round-Trip 純度保護）</strong>：Layer 2 / Layer 2' 再出力時は仮補充牌を必ず <code>?</code>（またはキー省略）へ戻す。</li>
+            <li><strong>Wall 2（Zero-Peek 透視遮断）</strong>：物理山集計と公開視点 <code>usedOutside</code> を完全分離。</li>
+            <li><strong>Wall 3（河の3値管理）</strong>：<code>'tedashi' | 'tsumogiri' | 'unknown'</code> の並列配列で <code>.</code> 省略牌を <code>'unknown'</code> 保持。</li>
+            <li><strong>Wall 4（7段階 Fail-Fast 検閲）</strong>：4枚上限・136枚総枠・副露整合を自動補正せず超過内訳で即時停止。</li>
+          </ul>
+        </div>
+
+        <div class="info-box">
+          <h4>④ <code>04_MJAI_BRIDGE_NOTES.md</code>（§3.3 証拠ケース抜粋）</h4>
+          <p class="note-text">副露跨ぎ4枚消費における東雲コアの厳密解（再現比較リファレンス）。</p>
+          <ul>
+            <li><code>A-080017</code>（<code>4p444s</code> ＋ <code>pon:444p(1)</code> 等）：<code>4p</code> がポンと合わせて4枚消費済みのため、Core = <strong>1向聴</strong>（他2ライブラリは 0向聴）。</li>
+            <li><code>C-018004</code>（<code>1223344666s</code> ＋ <code>pon:111s(1)</code>）：<code>1s</code> が4枚消費済みのため、Core 待ち集合 = <code>[4s, 5s]</code>（5枚目 <code>1s</code> 待ちを厳密除外）。</li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- 試食3 -->
+      <h3>6-3. 【試食③】230,000 件クロスチェック集計サマリ表</h3>
+      <p>
+        言語も作者もアルゴリズム系統も異なる独立 2 大 MIT ライブラリ（Node.js <code>@kobalab/majiang-core</code> v1.4.1 × Python <code>MahjongRepository/mahjong</code> v2.3.0）をオラクルに据えた 3 者多数決突合（決定論固定シード <code>xorshift32(20261202)</code>・連風牌雀頭符4符統一）の確定結果です。
+      </p>
+      <div class="callout callout-navy">
+        <p class="callout-title">検証対象 凍結コア（v3.30・HTML 内蔵コアと SHA-256 完全一致）</p>
+        <p>
+          <code>core/core_engine.js</code> SHA-256：<br>
+          <code>ae86e0eff95273b0213dd88653395fa584459daf1e895be8aa0a2f70563605df</code>
+        </p>
+      </div>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>スイート</th>
+              <th>検証対象</th>
+              <th class="col-center">総件数</th>
+              <th class="col-center">完全一致</th>
+              <th class="col-center">4枚使い厳密<br>制約仕様差</th>
+              <th class="col-center">満貫以上同点<br>タイブレーク差</th>
+              <th class="col-center">論理バグ・<br>点数不一致</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td class="col-nowrap"><strong>Suite A</strong></td>
+              <td>向聴数（門前・副露・4333/4432/4441集中）</td>
+              <td class="col-center">100,000</td>
+              <td class="col-center">97,288</td>
+              <td class="col-center">2,712</td>
+              <td class="col-center">0</td>
+              <td class="col-center"><span class="mark-yes">0 件</span></td>
+            </tr>
+            <tr>
+              <td class="col-nowrap"><strong>Suite B</strong></td>
+              <td>和了・役・符・点数（切上ON/OFF・喰いタンOFF）<br><span class="note-text">※和了可否・翻数・支払い点数（1点単位）は 110,000 件 100% 一致</span></td>
+              <td class="col-center">110,000</td>
+              <td class="col-center">109,973</td>
+              <td class="col-center">0</td>
+              <td class="col-center">27</td>
+              <td class="col-center"><span class="mark-yes">0 件</span></td>
+            </tr>
+            <tr>
+              <td class="col-nowrap"><strong>Suite C</strong></td>
+              <td>聴牌待ち牌集合（全34種完全一致）</td>
+              <td class="col-center">20,000</td>
+              <td class="col-center">18,910</td>
+              <td class="col-center">1,090</td>
+              <td class="col-center">0</td>
+              <td class="col-center"><span class="mark-yes">0 件</span></td>
+            </tr>
+            <tr>
+              <td class="col-nowrap"><strong>合計</strong></td>
+              <td><strong>全スイート合算（3者多数決）</strong></td>
+              <td class="col-center"><strong>230,000</strong></td>
+              <td class="col-center"><strong>226,171</strong></td>
+              <td class="col-center"><strong>3,802</strong></td>
+              <td class="col-center"><strong>27</strong></td>
+              <td class="col-center"><span class="mark-yes">0 件</span></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <!-- 試食4 -->
+      <h3>6-4. 【試食④】<code>EULA_LAB_ADDENDUM</code> の OK / NG 境界表</h3>
+      <p>
+        LAB は<strong>中身 100% 同一の単一 ZIP</strong> を 2 つのライセンス区分（いずれも BOOTH 標準の BOOST 対応）で提供します。価格差は<strong>共有許諾範囲および応援枠の違い</strong>のみであり、機能・同梱物・無保証（AS-IS）・サポート境界・再配布禁止ラインは完全に同一です。
+      </p>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>区分・確認項目</th>
+              <th>個人・学生ライセンス<br>（3,000円・税込）</th>
+              <th>法人・研究室・応援ライセンス<br>（10,000円・税込）</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td class="col-nowrap"><strong>対象・共有範囲</strong></td>
+              <td>購入者ご本人（1名）のみ。<br>ご本人管理の端末であればインストール台数無制限。<br><span class="note-text">※旧 PRO 購入者は無償再 DL で等価合流。</span></td>
+              <td>企業 R&amp;D・大学研究室・任意団体・応援スポンサー向け。<br><strong>同一研究室・同一部署・小規模チーム（目安 5〜10 名程度または 1 研究室単位）</strong>内での共有を許諾。</td>
+            </tr>
+            <tr>
+              <td class="col-nowrap"><span class="mark-yes">OK</span> <strong>ローカル開発・実験</strong></td>
+              <td colspan="2">管理端末内での <code>core_engine.js</code> 直叩き（Node.js / CLI / MCP / ローカル LLM 連携）、ベンチマーク実行、ローカル改変。および技術資料・Spec v1.2 の設計思想を参考にした別言語（Python / Rust / C++ 等）での独自再実装。</td>
+            </tr>
+            <tr>
+              <td class="col-nowrap"><span class="mark-yes">OK</span> <strong>成果物の公開・商用利用</strong></td>
+              <td colspan="2">ベンチマーク計測結果、統計・グラフ、検証記事、論文、解説動画、抽出局面シード（Spec v1.2 / ST317 / QZ1 ※他者著作物規約遵守）、および <strong>LAB 資材本体を含まない自作スクリプト・評価ハーネス単体</strong>の公開・商用利用は完全自由。</td>
+            </tr>
+            <tr>
+              <td class="col-nowrap"><span class="mark-no">NG</span> <strong>再配布・公開リポ同梱</strong></td>
+              <td colspan="2"><strong>両区分共通で禁止</strong>：<code>core_engine.js</code>（改変版含む）・同梱 HTML 本体・技術資料（<code>01</code>〜<code>05</code>）の全部または一部を GitHub 等の公開リポジトリ・Web サイト・SNS へアップロード・再配布・譲渡・転売すること。<br><span class="note-text">※再現コード公開時は LAB 資材を同梱せず、利用者各自が正規入手した <code>core_engine.js</code> を配置する構成としてください。</span></td>
+            </tr>
+            <tr>
+              <td class="col-nowrap"><span class="mark-no">NG</span> <strong>公開 SaaS / API 組込み</strong></td>
+              <td colspan="2"><strong>両区分共通で禁止</strong>：本コアを Web アプリ、公開 API、公開 SaaS、オンライン対戦・解析 Bot 等のバックエンドとして稼働させ、不特定多数の第三者へ提供すること（必要な場合は別途協議）。</td>
+            </tr>
+            <tr>
+              <td class="col-nowrap"><span class="mark-no">NG</span> <strong>範囲外の共有</strong></td>
+              <td>複数名での共有は不可。</td>
+              <td>許諾範囲（同一研究室・同一部署・小規模チーム）を超えた外部組織等への共有は不可。</td>
+            </tr>
+            <tr>
+              <td class="col-nowrap"><strong>保証・サポート境界</strong></td>
+              <td colspan="2"><strong>両区分共通で現状有姿（AS-IS）・無保証・原則サポート対象外</strong>。Node.js・外部／ローカル LLM の環境構築、独自スクリプトのデバッグ、コア内部ロジックの個別カスタマイズ相談はサポート対象外です。</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- ============================================================ -->
+    <section id="sec-7">
+      <h2>7. クレジット ＆ 入手案内（v3.30・FREE / LAB 2段構成）</h2>
 
       <div class="callout">
         <p class="callout-title">クレジット・著作権表記</p>
@@ -347,11 +578,11 @@ round: E1 | honba: 0 | kyotaku: 0 | dora: 5p | scores: 25000,25000,25000,25000 |
         </p>
       </div>
 
-      <div class="info-grid-3">
+      <div class="info-grid">
         <div class="info-box">
-          <h4>無料Web版（FREE）</h4>
+          <h4>無料Web版（FREE・0円）</h4>
           <p>
-            広告なし・登録不要・ブラウザ0秒起動。単局練習・全28役複合向聴数＆見かけ残りvs実山の静的解析・共有URL観戦＆何切る回答を今すぐ試せます。
+            広告なし・登録不要・ブラウザ0秒起動の揮発対局版。東風・半荘対局、詳細ルール設定、内蔵線形AI（Lv.1〜Lv.3.5）、全28役複合向聴数＆見かけ残りvs実山の静的解析、1打振り返り、一局IF反復、共有URL観戦・何切る回答を今すぐ試せます（保存庫・複数局一括読込は非搭載）。
           </p>
           <p>
             <a class="btn btn-primary" href="../app/free.html" target="_blank" rel="noopener">▶ 無料Web版をひらく</a>
@@ -359,22 +590,14 @@ round: E1 | honba: 0 | kyotaku: 0 | dora: 5p | scores: 25000,25000,25000,25000 |
         </div>
 
         <div class="info-box">
-          <h4>STANDARD 版（一般向け・1,000円）</h4>
+          <h4>LAB（オールインパック・BOOTH単一商品）</h4>
           <p>
-            東風/半荘ライブ対局・AIアドバイス＆1打振り返り・一局IF反復・ローカル戦績＆保存庫・相手AI設定（Lv.1〜Lv.3.5）を備えた完全オフライン単一HTML（買い切り1,000円）。
+            中身100%同一のZIPパッケージ：オフライン単一HTML 2本（全機能版 <code>pro.html</code> ＋ 普段打ちスッキリ版 <code>standard.html</code>）、盤面エディタ＆保存庫＆複数局読込＆外部/ローカルLLM連携、Node.js純粋コア（<code>core_engine.js</code>）＋起動サンプル、AI技術資料5本（<code>01</code>〜<code>05</code>）、EULA補遺をすべて収録。<br>
+            <strong>個人・学生：3,000円（税込・BOOST可）</strong> ／ <strong>法人・研究室・応援：10,000円（税込・BOOST可）</strong><br>
+            <span class="note-text">※旧 PRO 版をご購入済みの方は追加料金なしで再ダウンロードいただけます。</span>
           </p>
           <p>
-            <a class="btn btn-secondary" href="https://sinonomelab202.booth.pm/items/9270903" target="_blank" rel="noopener noreferrer">▶ STANDARD版 BOOTH ページ</a>
-          </p>
-        </div>
-
-        <div class="info-box">
-          <h4>PRO 版（研究フルパッケージ・3,000円）</h4>
-          <p>
-            盤面エディタ（<code>?</code>対応）＆<code>QZ1-</code>何切る作問・外部/ローカルLLM連携・JSONマクロ・Spec v1.2を備えたPRO本体＋STANDARD版同梱の完全版（買い切り3,000円）。
-          </p>
-          <p>
-            <a class="btn btn-secondary" href="https://sinonomelab202.booth.pm/items/9221572" target="_blank" rel="noopener noreferrer">▶ PRO版 BOOTH ページ</a>
+            <a class="btn btn-secondary" href="https://sinonomelab202.booth.pm/items/9221572" target="_blank" rel="noopener noreferrer">▶ LAB BOOTH 配布ページへ</a>
           </p>
         </div>
       </div>

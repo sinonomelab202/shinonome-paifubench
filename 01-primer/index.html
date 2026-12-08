@@ -68,9 +68,9 @@
       </p>
 
       <div class="callout callout-navy">
-        <p class="callout-title">エディションごとの窓口構成について（v3.30）</p>
+        <p class="callout-title">エディションごとの窓口構成について（v3.30・FREE / LAB 2段構成）</p>
         <p>
-          無料Web版（FREE）では制作・保存・相手AI設定が省かれ、上部窓口は <strong><span class="ui-label">📂 局面をひらく</span> / <span class="ui-label">❓ 解説</span> の2窓口構成</strong> になります。<strong>STANDARD版</strong>では <span class="ui-label">📂 牌譜・保存</span> と <span class="ui-label">🤖 相手AI</span>（内蔵AI設定）が加わり、<strong>PRO版</strong>ではさらに <span class="ui-label">🛠️ つくる・直す</span> と外部LLM連携を含めた全4窓口が利用できます。
+          無料Web版（<strong>FREE</strong>）では、上部窓口は <strong><span class="ui-label">📂 局面をひらく</span> / <span class="ui-label">🤖 相手AI</span>（内蔵線形AI設定） / <span class="ui-label">❓ 解説</span> の3窓口構成</strong> となり、東風・半荘対局、詳細ルール、複合28役静的解析、1打振り返り、一局IF反復まで無料で試せます（保存庫・複数局一括読込を省いた揮発対局版）。<strong>LAB（オールインパック）</strong> にはオフライン単一HTML 2本が同梱され、全機能版（<code>LAB</code>）では <span class="ui-label">🛠️ つくる・直す</span>・<span class="ui-label">📂 牌譜・保存</span>・外部／ローカルLLM連携を含めた全4窓口が利用できます（普段打ちスッキリ版 <code>LAB（普段打ち版）</code> は保存庫・戦績・複数局読込を備えた3窓口構成）。
         </p>
       </div>
 
@@ -88,16 +88,16 @@
               <td>対局の進行、1打イベントリプレイ、単局練習や一局IF反復、卓集中モード、そして全28役複合向聴数・受入・押し引き・守備安全度・場の確定度などのリアルタイム静的解析を行う主画面です。</td>
             </tr>
             <tr>
-              <td class="col-nowrap"><strong>🛠️ つくる・直す</strong> <span class="tag-pro">PRO</span></td>
-              <td>任意の盤面・ルール編集、不完全情報局面の作成・編集、ネタバレ防止つきの何切る出題リンク（<code>QZ1-</code>）作成を行う制作窓口です。</td>
+              <td class="col-nowrap"><strong>🛠️ つくる・直す</strong> <span class="tag-lab">LAB</span></td>
+              <td>任意の盤面・ルール編集、不完全情報局面の作成・編集、ネタバレ防止つきの何切る出題リンク（<code>QZ1-</code>）作成を行う制作窓口です（LAB フル版）。</td>
             </tr>
             <tr>
               <td class="col-nowrap"><strong>📂 牌譜・保存</strong><br><span class="note-text">（FREEでは「📂 局面をひらく」）</span></td>
-              <td>テキストコードの貼付読込（単局／STANDARD・PROでは複数局バッチ対応）や、ブラウザ内のローカル保存庫への保存・復元（STANDARD / PRO）、JSONバックアップを扱うデータ窓口です。</td>
+              <td>テキストコードの貼付読込（単局は FREE / LAB 共通、複数局 <code>.txt</code> 一括読込は LAB 対応）や、ブラウザ内のローカル保存庫への保存・復元・ローカル戦績・JSONバックアップ（LAB 対応）を扱うデータ窓口です。</td>
             </tr>
             <tr>
-              <td class="col-nowrap"><strong>🤖 相手AI</strong> <span class="tag-standard">STANDARD</span> <span class="tag-pro">PRO</span></td>
-              <td>他家3席の内蔵AIレベル切替（Lv.1〜Lv.3.5・打ち筋カスタム）や思考ログ確認（STANDARD / PRO）、および外部LLM／ローカルLLM連携（PRO専用：Mode 2・セカンドオピニオン等）を設定する窓口です。</td>
+              <td class="col-nowrap"><strong>🤖 相手AI</strong> <span class="tag-free">FREE</span> <span class="tag-lab">LAB</span></td>
+              <td>他家3席の内蔵線形AIレベル切替（Lv.1〜Lv.3.5・打ち筋カスタム）や思考ログ確認（FREE / LAB 共通）、および外部LLM／ローカルLLM連携（LAB フル版専用：Mode 2・4者AI観戦・1局面解説・セカンドオピニオン等）を設定する窓口です。</td>
             </tr>
             <tr>
               <td class="col-nowrap"><strong>❓ 解説</strong></td>
@@ -168,7 +168,7 @@
 
       <ul>
         <li>
-          <strong>機能の全体像や操作方法・FREE / STANDARD / PRO の違いを知りたい</strong>
+          <strong>機能の全体像や操作方法・FREE / LAB の違いを知りたい</strong>
           → <a href="../02-manual/index.html">第2冊：ツールの基本説明書</a>
         </li>
         <li>
@@ -176,7 +176,7 @@
           → <a href="../03-thinking/index.html">第3冊：一者視点の脳内整理</a>
         </li>
         <li>
-          <strong>設計背景・AI連携プロンプト・Spec v1.2・データ分類と規約を確認したい</strong>
+          <strong>設計背景・AI連携プロンプト・Spec v1.2・LAB試食（技術資料目次・23万件検証・EULA補遺）を確認したい</strong>
           → <a href="../04-lab/index.html">第4冊：実験室・技術資料</a>
         </li>
       </ul>

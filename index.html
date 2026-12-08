@@ -27,7 +27,7 @@
       <p class="hero-eyebrow">麻雀 複合シャンテン数・一局IF・LLM研究シミュレータ（v3.30）</p>
       <h1 id="hero-title">東雲牌譜ベンチ（Shinonome PaifuBench）</h1>
       <p class="hero-lead">
-        自分の思考を鍛える、1人用の麻雀練習・研究ベンチ（道場）。広告なし・登録不要・ブラウザ0秒起動。136枚の厳密な静的解析（全28役複合向聴数・受入・見かけ残りvs実山の二段表示）と単局練習を今すぐ試せる無料Web版と、操作説明書・設計の考え方をまとめた公式ガイドです。
+        自分の思考を鍛える、1人用の麻雀練習・研究ベンチ（道場）。広告なし・登録不要・ブラウザ0秒起動。東風・半荘対局、詳細ルール設定、内蔵線形AI、全28役複合向聴数＆見かけ残りvs実山の静的解析、1打振り返り、一局IF反復まで今すぐ試せる無料Web版（FREE）と、操作説明書・設計の考え方・LAB技術資料の試食をまとめた公式ガイドです。
       </p>
       <div class="hero-actions">
         <a class="btn btn-primary" href="./app/free.html" target="_blank" rel="noopener">▶ 無料Web版をひらく</a>
@@ -56,7 +56,7 @@
         <span class="card-num">第2冊</span>
         <span class="card-title">ツールの基本説明書</span>
         <p class="card-desc">
-          全機能カタログ（FREE / STANDARD / PRO 比較）と、戻す/同山/IF/保存・何切る出題・LLM連携の重点解説。
+          全機能カタログ（FREE / LAB 2段比較）と、戻す/同山/IF/保存・何切る出題・LLM連携の重点解説。
         </p>
       </a>
 
@@ -72,20 +72,22 @@
         <span class="card-num">第4冊</span>
         <span class="card-title">実験室・技術資料</span>
         <p class="card-desc">
-          設計背景コラム（牌理前／牌理後）、人間×AI思考往復、画像OCR＆1局面解説プロンプト、Spec v1.2、データ4分類・規約。
+          設計背景コラム、人間×AI思考往復、実務プロンプト、Spec v1.2、データ4分類・規約、および LAB 試食4点（技術資料目次・抜粋・23万件検証・EULA補遺）。
         </p>
       </a>
     </div>
 
     <section class="full-box" aria-labelledby="full-edition-title">
-      <h2 id="full-edition-title" class="full-box-title">オフライン版（STANDARD / PRO）について（v3.30）</h2>
+      <h2 id="full-edition-title" class="full-box-title">完全2段構成：無料Web版（FREE）と オールインパック「LAB」（v3.30）</h2>
       <p>
-        <strong>STANDARD版（買い切り1,000円）</strong>：東風/半荘ライブ対局・AIアドバイス＆1打振り返り・一局IF反復・ローカル戦績＆保存庫・相手AI設定（Lv.1〜Lv.3.5）を備えた完全オフライン単一HTML。<br>
-        <strong>PRO版（研究フルパッケージ・買い切り3,000円 / STANDARD版同梱）</strong>：上記STANDARD版に加え、不完全情報（<code>?</code>）盤面エディタ＆<code>QZ1-</code>何切る出題・外部/ローカルLLM連携・JSONマクロ・Spec v1.2研究機能を備えたPROワークベンチとSTANDARD版の2本同梱パッケージです。
+        <strong>FREE（0円・GitHub Pages）</strong>：東風・半荘対局、詳細ルール、内蔵線形AI（Lv.1〜Lv.3.5）、全28役複合向聴数＆静的解析、1打振り返り、一局IF反復を開放した、登録不要・0秒起動の揮発対局版です（保存庫・複数局一括読込は非搭載）。<br>
+        <strong>LAB（BOOTH単一商品・ZIP中身100%同一のオールインパック）</strong>：オフライン単一HTML 2本（全機能版 <code>mahjong_analyzer_pro.html</code> ＋ 普段打ちスッキリ版 <code>mahjong_analyzer_standard.html</code>）、盤面エディタ（<code>?</code>編集・<code>QZ1-</code>何切る作問）、ローカル保存庫・系譜管理・複数局一括読込、外部／ローカルLLM連携に加え、Node.js直叩き用純粋コア（<code>core_engine.js</code>）・最小起動サンプル・AI技術資料5本（<code>01</code>〜<code>05</code>）・専用EULA補遺をすべて収録しています。<br>
+        <strong>ライセンス区分（BOOST対応）</strong>：<strong>個人・学生ライセンス：3,000円（税込）</strong>（購入者ご本人1名・管理端末無制限）／ <strong>法人・研究室・応援ライセンス：10,000円（税込）</strong>（同一研究室・同一部署・小規模チーム5〜10名程度または1研究室単位で共有許諾。機能・無保証・サポート境界は同一）。<br>
+        <span class="note-text">※旧 PRO 版をご購入済みの方は、追加料金なしで本 LAB パック一式をそのまま再ダウンロードいただけます。</span>
       </p>
       <div class="cta-row">
-        <a class="btn btn-secondary" href="https://sinonomelab202.booth.pm/items/9270903" target="_blank" rel="noopener noreferrer">▶ STANDARD版 BOOTH 配布ページ（1,000円）</a>
-        <a class="btn btn-secondary" href="https://sinonomelab202.booth.pm/items/9221572" target="_blank" rel="noopener noreferrer">▶ PRO版（STANDARD同梱）BOOTH 配布ページ（3,000円）</a>
+        <a class="btn btn-secondary" href="https://sinonomelab202.booth.pm/items/9221572" target="_blank" rel="noopener noreferrer">▶ LAB オールインパック BOOTH 配布ページ（3,000円 / 10,000円）</a>
+        <a class="btn btn-secondary" href="./04-lab/index.html#sec-lab-preview">▶ 第4冊で LAB 試食4点を見る</a>
       </div>
     </section>
 

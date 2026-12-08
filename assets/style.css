@@ -648,7 +648,8 @@ tbody tr:nth-child(even) {
   margin-left: 0.25rem;
 }
 
-.tag-pro {
+.tag-pro,
+.tag-lab {
   display: inline-block;
   font-size: 0.74rem;
   font-weight: 700;
@@ -703,8 +704,30 @@ tbody tr:nth-child(even) {
 }
 
 .info-box p:last-child,
-.info-box ul:last-child {
+.info-box ul:last-child,
+.info-box pre:last-child {
   margin-bottom: 0;
+}
+
+.info-box pre {
+  margin: 0.5rem 0 0.75rem;
+  padding: 0.75rem 0.85rem;
+  overflow-x: auto;
+  background-color: #fcfcfa;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+  line-height: 1.55;
+  color: var(--text);
+}
+
+.info-box pre code {
+  background: transparent;
+  border: 0;
+  padding: 0;
+  color: inherit;
+  font-size: inherit;
 }
 
 /* ---------- ステップリスト ---------- */
