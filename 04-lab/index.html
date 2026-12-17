@@ -197,22 +197,24 @@ round: E1 | honba: 0 | kyotaku: 0 | dora: 5p | scores: 25000,25000,25000,25000 |
 上記の1行フォーマットのみをコードブロックで出力し、戦術的な解説や推測は一切書かないでください。</code></pre>
       </div>
 
-      <h3>3-2. 1局面解説プロンプト（後知恵抑止・不確定断定回避）</h3>
+      <h3>3-2. 1局面解説プロンプト（Opinion/Fact分離・後知恵抑止・不確定断定回避）</h3>
       <p>
-        1局面の盤面情報と静的解析の数値をもとに、後知恵や不確定情報の断定を抑えながら、方針別の比較と意識すべき判断軸を整理してもらうためのプロンプトです。
+        1局面の公開盤面情報と盤面計算エンジンが算出した確定事実（Fact）のみを渡し、下位AIの推奨意見（Opinion）によるアンカリングや後知恵・不確定情報の断定を抑えながら、方針別の比較と判断軸を整理してもらうためのプロンプトです。
       </p>
 
       <div class="prompt-block">
         <div class="prompt-header">
-          <span class="prompt-title">プロンプト 3-2：1局面解説（後知恵抑止・不確定断定回避）</span>
+          <span class="prompt-title">プロンプト 3-2：1局面解説（Opinion/Fact分離・後知恵抑止・不確定断定回避）</span>
           <button type="button" class="copy-btn" data-copy-target="prompt-explain">📋 プロンプトをコピー</button>
         </div>
-        <pre><code id="prompt-explain">あなたは麻雀の「一視点の思考整理アシスタント」です。提示された1局面の盤面情報（視点プレイヤーから観測可能な公開情報と静的解析指標）のみに基づき、この局面の構造と選択肢を解説してください。
+        <pre><code id="prompt-explain">あなたは麻雀の「一視点の思考整理アシスタント」です。提示された1局面の盤面情報（視点プレイヤーから観測可能な公開情報と盤面計算エンジン算出の確定事実：向聴数・受入・空聴有無・待ち別成立役・確定安全度）のみに基づき、特定の推奨案へ追随・反論するのではなく、この局面の構造と選択肢を中立に解説してください。
 
 【厳守制約】
 1. 後知恵バイアスの禁止：結果や未来のツモを前提にした評価を一切行わないこと。
 2. 不確定情報の断定禁止：伏せられている他家の手牌や山に残っている牌を「持っているはず」「山にいる」と断定しないこと。必ず「河や副露から推察される可能性」「見かけ上の残り枚数」として表現すること。
 3. 正解の押し付け禁止：1つの打牌を絶対の正解として断定せず、方針の違い（速度・打点・守備）による選択肢の比較として提示すること。
+4. 確定事実（Fact）と意見（Opinion）の分離：与えられた確定事実（向聴数・受入枚数・空聴有無・成立役・現物や壁等の安全度事実）を厳密に尊重し、これらと矛盾する推測や他AIの推奨意見への追随（アンカリング）を行わないこと。
+5. 牌表記：MPSZ形式（1m-9m, 1p-9p, 1s-9s, 1z-7z［1z=東,2z=南,3z=西,4z=北,5z=白,6z=發,7z=中］、赤5は 0m/0p/0s）または漢字牌名を併用して明瞭に記すこと。
 
 【出力構成】
 1. 状況の整理（確定事実）：巡目、点棒状況、ドラ、自手の現在向聴数と狙える手役の方向性。
@@ -349,7 +351,7 @@ round: E1 | honba: 0 | kyotaku: 0 | dora: 5p | scores: 25000,25000,25000,25000 |
     <section id="sec-lab-preview">
       <h2>6. LAB 試食ガイド（購入前チェック 4 点の線引き）</h2>
       <p>
-        『東雲牌譜ベンチ LAB』は、オフライン単一 HTML 2 本（全機能版 <code>mahjong_analyzer_pro.html</code> ＋ 普段打ちスッキリ版 <code>mahjong_analyzer_standard.html</code>）、Node.js 直叩き用の依存ゼロ純粋コア（<code>core/core_engine.js</code>・約 2.8 万行・HTML 内蔵コアと SHA-256 完全一致）、最小起動サンプル（<code>core/sample_headless.mjs</code>）、AI 技術資料 5 本（<code>01</code>〜<code>05</code>）、および専用 EULA 補遺をまとめた単一 ZIP オールインパックです。
+        『東雲牌譜ベンチ LAB』は、オフライン単一 HTML 2 本（全機能版 <code>mahjong_analyzer_pro.html</code> ＋ 普段打ちスッキリ版 <code>mahjong_analyzer_standard.html</code>）、Node.js 直叩き用の依存ゼロ純粋コア（<code>core/core_engine.js</code>・28,462 行・HTML 内蔵コアと SHA-256 完全一致）、最小起動サンプル（<code>core/sample_headless.mjs</code>）、AI 技術資料 5 本（<code>01</code>〜<code>05</code>）、および専用 EULA 補遺をまとめた単一 ZIP オールインパックです。
       </p>
       <p>
         技術資料の全文を Web 公開せず、購入前の判断材料（試食）として<strong>以下の 4 点だけ</strong>を明確に線引きして提示します。
@@ -378,25 +380,25 @@ round: E1 | honba: 0 | kyotaku: 0 | dora: 5p | scores: 25000,25000,25000,25000 |
             <tr>
               <td class="col-nowrap"><code>docs/02_DESIGN_AND_PITFALLS.md</code><br><span class="note-text">設計備忘録 ＆ 地雷マップ</span></td>
               <td>
-                序章（立ち位置・サポート境界・誠実な留保） ／ 第1章（決定論コア8割×確率的AI2割・責務分離とハレーション制御・顕微鏡×道具箱とエアギャップ） ／ 第2章（全28役複合向聴数とΔS・Lv.0〜3.5直交分離・3段階の注目モード・線形予測の限界） ／ 第3章（不完全情報データ工学・難読化 vs 欠落化・4大データ地雷と7段階 Fail-Fast 検閲） ／ 第4章（AI時代の品質監査「サニワ」・2種類の85点の嘘：隠れ近似の摘発と実行時LLMのもっともらしい嘘の仕分け） ／ 第5章（LLM連携の現在地・意図的ブレーキ・実装済み／未着手研究マトリクス）
+                序章（立ち位置・サポート境界・誠実な留保） ／ 第1章（決定論コア8割×確率的AI2割・責務分離とハレーション制御・顕微鏡×道具箱とエアギャップ） ／ 第2章（全28役複合向聴数とΔS・Lv.0〜3.5直交分離・3段階の注目モード・線形予測の限界） ／ 第3章（不完全情報データ工学・難読化 vs 欠落化・4大データ地雷と7段階 Fail-Fast 検閲） ／ 第4章（AI時代の品質監査「サニワ」・2種類の85点の嘘：隠れ近似の摘発と実行時LLMのもっともらしい嘘の仕分け） ／ 第5章（LLM連携の現在地・意図的ブレーキ・実装済み／未着手研究マトリクス・3極アーキテクチャと模倣4レイヤー境界・情報解像度と次元不足の壁／確定度外れ幅モデル／AI経由の理解支援）
               </td>
             </tr>
             <tr>
               <td class="col-nowrap"><code>docs/03_LLM_CONTEXT_PACK.md</code><br><span class="note-text">AI投入用 不変契約パック</span></td>
               <td>
-                1. アーキテクチャ境界（責務分離・CLI道具箱×GUI顕微鏡） ／ 2. 数理・牌理・線形AI契約（複合向聴・固有仕様・Lv.0〜3.5・注目制御） ／ 3. 不完全情報データ工学・イベントリプレイ・4大防護壁（MUST） ／ 4. LLM連携ガード（6項目）・推論出力契約・現在地仕分け ／ 5. 品質保証原則 ＆ LABライセンス境界（AI誤提案防止） ／ 6. 禁止事項総覧（Anti-Patterns: MUST NOT） ／ 7. 即興スクリプト・監査投入用 最小プロンプト雛形（雛形A：CLI作成用／雛形B：監査用）
+                1. アーキテクチャ境界（責務分離・CLI道具箱×GUI顕微鏡） ／ 2. 数理・牌理・線形AI契約（複合向聴・固有仕様・Lv.0〜3.5・注目制御） ／ 3. 不完全情報データ工学・イベントリプレイ・4大防護壁（MUST） ／ 4. LLM連携ガード（6項目）・推論出力契約・現在地仕分け ／ 5. 品質保証原則 ＆ LABライセンス境界（AI誤提案防止） ／ 6. 禁止事項総覧（Anti-Patterns: MUST NOT ＆ 3極境界・Opinion/Fact分離の不変契約追補） ／ 7. 即興スクリプト・監査・学習通訳用 最小プロンプト雛形（雛形A：CLI作成用／雛形B：監査用／雛形C：学習・理解の通訳用） ／ 8. 学習者向け通訳・解説ガイド（4層切り分け・Lv.3.5挙動逆引き・出力の読み解き前提・次元不足の構造限界・意図的省略）
               </td>
             </tr>
             <tr>
               <td class="col-nowrap"><code>docs/04_MJAI_BRIDGE_NOTES.md</code><br><span class="note-text">外部OSS住み分け・MJAI・23万件実績</span></td>
               <td>
-                1. 既存麻雀OSS・高速RL環境との住み分け ＆ 処理速度の現実ライン・Rust/C++移植地図 ／ 2. <code>mjsim.event-log.v1</code> ➔ MJAI 片方向マッピング仕様と4つの落とし穴 ／ 3. 独立2大ライブラリとの 230,000 ケース・クロスチェック確定実績（代表証拠ケース・満貫以上タイブレーク注記） ／ 4. 他ライブラリ接続・比較時の事前チェックリスト ＆ 付録（MJAI系ローカルDL接合メモ）
+                1. 既存麻雀OSS・高速RL環境との住み分け ＆ 処理速度の現実ライン・Rust/C++移植地図 ／ 2. <code>mjsim.event-log.v1</code> ➔ MJAI 片方向マッピング仕様と4つの落とし穴 ／ 3. 独立2大ライブラリとの 230,000 ケース・クロスチェック確定実績（代表証拠ケース・満貫以上タイブレーク注記） ／ 4. 他ライブラリ接続・比較時の事前チェックリスト ＆ 付録（MJAI系ローカルDL接合メモ・専用DL×上位LLMの2段階監査プロトコル追補）
               </td>
             </tr>
             <tr>
               <td class="col-nowrap"><code>docs/05_BENCHMARK_LOG.md</code><br><span class="note-text">実機LLM疎通・稼働境界ログ</span></td>
               <td>
-                1. 検証目的と対象 ／ 2. 実測環境 ／ 3. モデル・窓口別の実測結果サマリ ＆ 実機で確認された4つの安全防護動作 ／ 4. 物理ボトルネック分析（純CPU推論のメモリ帯域律速）と実用ラインの参考目安 ／ 5. アーキテクチャ上の結論 ／ 6. 追記：モデル自動転送仕様と LAB 配布版既定モデル（<code>gemini-3.5-flash-lite</code> 等）の整合
+                1. 検証目的・対象と初期実測環境 ／ 2. 初期実機疎通サマリとモデル自動転送整合 ／ 3. 物理ボトルネック分析（メモリ帯域律速）と初期結論 ／ 4. 上位推論LLM 5階層×3問実測 ＆ 純粋Fact検収 ／ 5. CPUモンテカルロ検算サマリ（全3問） ／ 6. 純粋Factリベンジ検証（<code>keptYakuFact</code>純化）＆ 下限帯測量 ／ 7. 毒抜き安全閾値実験 ／ 8. Step 1 安定度横並び ＆ Step 2 半荘アブレーション ／ 9. v3.32改修後 最小実測 ＆ 単一HTML実機疎通確認 ／ 10. 3レイヤー統合モデル帯域マップ・APIコスト合理・ローカルLLM 10年見通し ／ 11. 実験条件の留保事項
               </td>
             </tr>
           </tbody>
@@ -455,10 +457,10 @@ const core = createMahjongCoreEngine();</code></pre>
         言語も作者もアルゴリズム系統も異なる独立 2 大 MIT ライブラリ（Node.js <code>@kobalab/majiang-core</code> v1.4.1 × Python <code>MahjongRepository/mahjong</code> v2.3.0）をオラクルに据えた 3 者多数決突合（決定論固定シード <code>xorshift32(20261202)</code>・連風牌雀頭符4符統一）の確定結果です。
       </p>
       <div class="callout callout-navy">
-        <p class="callout-title">検証対象 凍結コア（v3.30・HTML 内蔵コアと SHA-256 完全一致）</p>
+        <p class="callout-title">検証対象 凍結コア（v3.32・28,462行・HTML 内蔵コアと SHA-256 完全一致）</p>
         <p>
           <code>core/core_engine.js</code> SHA-256：<br>
-          <code>ae86e0eff95273b0213dd88653395fa584459daf1e895be8aa0a2f70563605df</code>
+          <code>82a64865f1131eadb3811129af4cbded22941418cb6bd2fe0208d5bfd0087c4e</code>
         </p>
       </div>
 
@@ -547,7 +549,7 @@ const core = createMahjongCoreEngine();</code></pre>
             </tr>
             <tr>
               <td class="col-nowrap"><span class="mark-no">NG</span> <strong>再配布・公開リポ同梱</strong></td>
-              <td colspan="2"><strong>両区分共通で禁止</strong>：<code>core_engine.js</code>（改変版含む）・同梱 HTML 本体・技術資料（<code>01</code>〜<code>05</code>）の全部または一部を GitHub 等の公開リポジトリ・Web サイト・SNS へアップロード・再配布・譲渡・転売すること。<br><span class="note-text">※再現コード公開時は LAB 資材を同梱せず、利用者各自が正規入手した <code>core_engine.js</code> を配置する構成としてください。</span></td>
+              <td colspan="2"><strong>両区分共通で禁止</strong>：<code>core_engine.js</code>（改変版および機械的翻訳・逐語翻案コードを含む）・同梱 HTML 本体・技術資料（<code>01</code>〜<code>05</code>）の全部または一部を GitHub 等の公開リポジトリ・Web サイト・SNS へアップロード・再配布・譲渡・転売すること。<br><span class="note-text">※再現コード公開時は LAB 資材を同梱せず、利用者各自が正規入手した <code>core_engine.js</code> を配置する構成としてください。</span></td>
             </tr>
             <tr>
               <td class="col-nowrap"><span class="mark-no">NG</span> <strong>公開 SaaS / API 組込み</strong></td>
@@ -569,7 +571,7 @@ const core = createMahjongCoreEngine();</code></pre>
 
     <!-- ============================================================ -->
     <section id="sec-7">
-      <h2>7. クレジット ＆ 入手案内（v3.30・FREE / LAB 2段構成）</h2>
+      <h2>7. クレジット ＆ 入手案内（v3.32・FREE / LAB 2段構成）</h2>
 
       <div class="callout">
         <p class="callout-title">クレジット・著作権表記</p>
@@ -617,7 +619,7 @@ const core = createMahjongCoreEngine();</code></pre>
 
   <footer class="site-footer">
     <div class="footer-inner">
-      <p class="footer-credit">制作・著作：東雲研究所 チームサカモト / 東雲六字（しののめ むつき / Shinonome Mutsuki）｜v3.30</p>
+      <p class="footer-credit">制作・著作：東雲研究所 チームサカモト / 東雲六字（しののめ むつき / Shinonome Mutsuki）｜v3.32</p>
       <p class="footer-links">
         <a href="../index.html">トップ</a>
         <a href="../00-intro/index.html">0.はじめて</a>

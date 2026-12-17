@@ -4574,7 +4574,7 @@
               東雲牌譜ベンチ
             </h1>
             <span class="hidden sm:inline-block text-[0.72rem] px-1.5 py-0.5 rounded ui-subcard text-emerald-300/90 font-mono shrink-0">
-              v3.31
+              v3.32
             </span>
           </div>
           <p class="text-xs text-emerald-400/80 hidden md:block">
@@ -5851,7 +5851,7 @@
           <span class="text-2xl">📖</span>
           <div>
             <h3 class="text-base md:text-lg font-black text-amber-300 font-serif-jp">
-              東雲牌譜ベンチ — ガイド・規約・データ規格リファレンス (v3.31)
+              東雲牌譜ベンチ — ガイド・規約・データ規格リファレンス (v3.32)
             </h3>
             <p class="text-xs text-emerald-400">
               Shinonome PaifuBench 使い方・規約・ガイドライン・FAQ・オフライン完結 Spec v1.2 仕様要約
@@ -5956,7 +5956,7 @@
             <span class="text-[0.7rem] font-bold text-[var(--ui-text-muted)]">クレジット・著作権表記</span>
             <span class="text-xs md:text-sm font-black text-[var(--ui-heading)]">東雲牌譜ベンチ（Shinonome PaifuBench）｜制作・著作：東雲研究所 チームサカモト / 東雲六字（しののめ むつき / Shinonome Mutsuki）</span>
           </div>
-          <span class="text-[0.7rem] font-mono px-2 py-0.5 rounded ui-subcard text-[var(--ui-text-secondary)]">v3.31 / Core Protocol Spec v1.2</span>
+          <span class="text-[0.7rem] font-mono px-2 py-0.5 rounded ui-subcard text-[var(--ui-text-secondary)]">v3.32 / Core Protocol Spec v1.2</span>
         </div>
 
         <!-- 規約・ガイドライン全8項目 -->
@@ -6486,7 +6486,7 @@
 
   <footer class="ui-footer-bar py-3 px-4 text-center text-xs text-emerald-500">
     <div class="app-shell-container mx-auto w-full flex flex-wrap items-center justify-center gap-x-2.5 gap-y-1">
-      <span class="font-bold text-[var(--ui-text-secondary)]">東雲牌譜ベンチ（Shinonome PaifuBench）v3.31 | 東雲研究所 (Team Sakamoto) | Core Protocol Spec v1.2</span>
+      <span class="font-bold text-[var(--ui-text-secondary)]">東雲牌譜ベンチ（Shinonome PaifuBench）v3.32 | 東雲研究所 (Team Sakamoto) | Core Protocol Spec v1.2</span>
       <span id="footerEditionBadge" class="px-1.5 py-0.5 rounded ui-subcard text-[0.7rem] font-mono font-bold text-amber-300">LAB</span>
     </div>
     <div class="app-shell-container mx-auto w-full mt-1.5 flex flex-wrap items-center justify-center gap-3">
@@ -6498,7 +6498,7 @@
     <div id="freeFooterFullLinkWrap" class="hidden app-shell-container mx-auto w-full mt-1.5 flex flex-wrap items-center justify-center gap-x-3 gap-y-1">
       <a id="freeFooterFullLink" href="#" onclick="return handleFullEditionLinkClick(event)" class="inline-flex items-center gap-1 text-xs text-amber-300 hover:text-amber-200 underline underline-offset-2 transition">🔬 東雲牌譜ベンチ LAB（研究・AI検証オールインパック）を見る</a>
     </div>
-      <div class="mt-1.5 text-[11px] font-mono opacity-60" data-build-info="FREE">Build: FREE | v3.31.0 | 2026-12-08T17:37:28+09:00 | commit f40a473</div>
+      <div class="mt-1.5 text-[11px] font-mono opacity-60" data-build-info="FREE">Build: FREE | v3.32.0 | 2026-12-17T08:50:54+09:00 | commit 7b036ce</div>
   </footer>
 
   <!-- Step R-4: 卓集中モード用 極小フローティング解除バー（body.table-focus-mode 時のみ画面右上隅に表示・FREE/FULL共通） -->
@@ -10462,7 +10462,7 @@
       return {
         schemaVersion: 'qa-flight-1.0',
         exportedAt: new Date().toISOString(),
-        appVersion: 'v3.30',
+        appVersion: 'v3.32',
         enabled: Boolean(ENABLE_FLIGHT_RECORDER),
         maxRecords: FLIGHT_RECORDER_MAX_RECORDS,
         recordCount: this._records.length,
@@ -14495,7 +14495,17 @@
       const nLvm = _normalizeLv2Mode(nextLvm[s]);
       const pLvt = _normalizeLv2TargetHan(prevLvt[s]);
       const nLvt = _normalizeLv2TargetHan(nextLvt[s]);
-      if (pMode !== nMode || pLv !== nLv || pSm !== nSm || pDc !== nDc || pLvm !== nLvm || pLvt !== nLvt || ((pMode === 2 || nMode === 2) && prevLlmFreq !== nextLlmFreq)) {
+      const existingPol = seatRoundPolicies && seatRoundPolicies[s];
+      const keepExternalOpeningPolOnDcToggle = Boolean(
+        pMode === 2 &&
+        nMode === 2 &&
+        prevLlmFreq === 'opening_policy' &&
+        nextLlmFreq === 'opening_policy' &&
+        existingPol &&
+        _isExternalOpeningPolicySource(existingPol.source)
+      );
+      const dcChangedShouldClear = (pDc !== nDc) && !keepExternalOpeningPolOnDcToggle;
+      if (pMode !== nMode || pLv !== nLv || pSm !== nSm || dcChangedShouldClear || pLvm !== nLvm || pLvt !== nLvt || ((pMode === 2 || nMode === 2) && prevLlmFreq !== nextLlmFreq)) {
         seatRoundPolicies[s] = null;
       }
     }
@@ -17263,8 +17273,29 @@
       }
     }
 
+    let extPolicyGroupTerm = 0;
+    if (
+      lv2Mode === 'target_score' &&
+      ctx.policy &&
+      _isExternalOpeningPolicySource(ctx.policy.source) &&
+      ctx.policy.targetGroup &&
+      ctx.policy.targetGroup !== 'none' &&
+      !(candidate.shantenAfter === 0 && candidate.ukeire === 0) &&
+      Number.isFinite(candidate.targetGroupShanten) &&
+      candidate.targetGroupShanten < 13
+    ) {
+      const fReachGrp = calcReachabilityFactor(candidate.targetGroupShanten, ctx.remainingTurns);
+      if (fReachGrp > 0) {
+        const grpStepWeight = (ctx.policy.targetGroup === 'pinfu') ? 60 : 135;
+        extPolicyGroupTerm += Math.max(0, 4 - candidate.targetGroupShanten) * grpStepWeight * fReachGrp;
+        if (ctx.policy.targetGroup === 'color' && Number.isFinite(candidate.colorOffSuitCount)) {
+          extPolicyGroupTerm -= candidate.colorOffSuitCount * 35 * fReachGrp;
+        }
+      }
+    }
+
     const safetyTerm = ctx.wSafe * (candidate.safetyScore || 0);
-    return shantenTerm + ukeireTerm + doraTerm + yakuTerm + fuTerm + emptyTenpaiTerm + modeAdjTerm + safetyTerm;
+    return shantenTerm + ukeireTerm + doraTerm + yakuTerm + fuTerm + emptyTenpaiTerm + modeAdjTerm + extPolicyGroupTerm + safetyTerm;
   }
 
   /* ========================================================
@@ -18160,10 +18191,31 @@
       bakaze
     };
 
-    for (let i = 0; i < allCandidates.length; i++) {
-      const c = allCandidates[i];
-      if (c.shantenAfter > maxEvalShanten) continue;
+    const isExtTargetGroupActive = Boolean(
+      explicitLv2Mode === 'target_score' &&
+      policy &&
+      _isExternalOpeningPolicySource(policy.source) &&
+      typeof policy.targetGroup === 'string' &&
+      policy.targetGroup !== 'none'
+    );
+    const lockedSuitCounts = [0, 0, 0];
+    if (isExtTargetGroupActive && policy.targetGroup === 'color') {
+      for (let akIdx = 0; akIdx < seatAnkans.length; akIdx++) {
+        const ak = seatAnkans[akIdx];
+        if (ak >= 0 && ak < 27) lockedSuitCounts[Math.floor(ak / 9)] += 4;
+      }
+      for (let mIdx = 0; mIdx < seatMelds.length; mIdx++) {
+        const m = seatMelds[mIdx];
+        if (m && Array.isArray(m.tiles)) {
+          for (let ti = 0; ti < m.tiles.length; ti++) {
+            const mt = m.tiles[ti];
+            if (mt >= 0 && mt < 27) lockedSuitCounts[Math.floor(mt / 9)]++;
+          }
+        }
+      }
+    }
 
+    const evaluateCandidate = (c) => {
       counts14[c.tile]--;
       const uRes = calcSeatHandAfterUkeire(counts14, remM, K, baseUsed, remainingCounts, c.shantenAfter);
       const lightComp = evaluateLightYakuShanten(counts14, seatAnkans, seatMelds, seatWind, bakaze);
@@ -18173,6 +18225,55 @@
         minShanten, c.shantenAfter, maxYakuDeltaS, remainingTurns, doraAfter, riichiPolicy,
         seatView, counts14, stage
       );
+      let targetGroupShanten = 13;
+      let colorOffSuitCount = 0;
+      if (isExtTargetGroupActive) {
+        const valOr13 = (v) => (v !== undefined && v !== null && Number.isFinite(v) ? v : 13);
+        if (policy.targetGroup === 'color') {
+          targetGroupShanten = Math.min(
+            valOr13(lightComp.honitsu),
+            valOr13(lightComp.chinitsu),
+            isMenzen ? valOr13(lightComp.honitsuChitoi) : 13,
+            isMenzen ? valOr13(lightComp.chinitsuChitoi) : 13
+          );
+          const suitTotals = [lockedSuitCounts[0], lockedSuitCounts[1], lockedSuitCounts[2]];
+          let totalNumberTiles = suitTotals[0] + suitTotals[1] + suitTotals[2];
+          for (let s = 0; s < 3; s++) {
+            const base = s * 9;
+            for (let k = 0; k < 9; k++) {
+              const cnt = counts14[base + k];
+              suitTotals[s] += cnt;
+              totalNumberTiles += cnt;
+            }
+          }
+          let domSuit = 0;
+          const nonZeroLockedSuits = [0, 1, 2].filter(s => lockedSuitCounts[s] > 0);
+          if (nonZeroLockedSuits.length === 1) {
+            domSuit = nonZeroLockedSuits[0];
+          } else {
+            if (suitTotals[1] > suitTotals[domSuit]) domSuit = 1;
+            if (suitTotals[2] > suitTotals[domSuit]) domSuit = 2;
+          }
+          colorOffSuitCount = Math.max(0, totalNumberTiles - suitTotals[domSuit]);
+        } else if (policy.targetGroup === 'toitoi') {
+          targetGroupShanten = Math.min(
+            isMenzen ? valOr13(lightComp.chitoi) : 13,
+            valOr13(lightComp.toitoi)
+          );
+        } else if (policy.targetGroup === 'chanta') {
+          targetGroupShanten = Math.min(
+            valOr13(lightComp.chanta),
+            valOr13(lightComp.junchanta)
+          );
+        } else if (policy.targetGroup === 'pinfu') {
+          targetGroupShanten = Math.min(
+            isMenzen ? valOr13(lightComp.pinfu) : 13,
+            valOr13(lightComp.tanyao),
+            valOr13(lightComp.sanshoku),
+            valOr13(lightComp.ittsu)
+          );
+        }
+      }
       counts14[c.tile]++;
 
       c.ukeire = uRes.totalUkeire;
@@ -18185,10 +18286,27 @@
       c.canReachTarget = yStats.canReachTarget;
       c.maxProjectedHan = yStats.maxProjectedHan;
       c.hasFastOneHanRoute = yStats.hasFastOneHanRoute;
+      c.targetGroupShanten = targetGroupShanten;
+      c.colorOffSuitCount = colorOffSuitCount;
       c.safetyScore = evaluateSeatTileSafety(c.tile, defCtx, c.willReleaseRed);
       c.totalScore = scoreLevel2StandaloneDiscard(c, scoreCtx);
 
       evalCandidates.push(c);
+    };
+
+    for (let i = 0; i < allCandidates.length; i++) {
+      const c = allCandidates[i];
+      if (c.shantenAfter > maxEvalShanten) continue;
+      evaluateCandidate(c);
+    }
+
+    // 完全空聴（0向聴候補が全件 ukeire === 0）時のみ、1向聴候補を追加評価して空聴外しを解禁
+    if (minShanten === 0 && maxEvalShanten === 0 && evalCandidates.length > 0 && evalCandidates.every(c => c.ukeire === 0)) {
+      for (let i = 0; i < allCandidates.length; i++) {
+        const c = allCandidates[i];
+        if (c.shantenAfter !== 1) continue;
+        evaluateCandidate(c);
+      }
     }
 
     const sortCands = (arr) => {
@@ -18723,10 +18841,7 @@
       const evalCandidates = [];
       if (!immediateHalfOri) {
         const scoreCtx = { minShanten, omoteDoraMap, wSafe, policy, scarcityMult, seatWind, bakaze };
-        for (let i = 0; i < allCandidates.length; i++) {
-          const c = allCandidates[i];
-          if (c.shantenAfter > maxEvalShanten) continue;
-
+        const evaluateCandidate = (c) => {
           counts14[c.tile]--;
           const uRes = calcSeatHandAfterUkeire(counts14, remM, K, baseUsed, remainingCounts, c.shantenAfter);
           const lightComp = evaluateLightYakuShanten(counts14, seatAnkans, seatMelds, seatWind, bakaze);
@@ -18748,6 +18863,19 @@
             if (c.estHan > maxEstHanAtMin) maxEstHanAtMin = c.estHan;
           }
           evalCandidates.push(c);
+        };
+        for (let i = 0; i < allCandidates.length; i++) {
+          const c = allCandidates[i];
+          if (c.shantenAfter > maxEvalShanten) continue;
+          evaluateCandidate(c);
+        }
+        // 完全空聴（0向聴候補が全件 ukeire === 0）時のみ、1向聴候補を追加評価して空聴外しを解禁
+        if (minShanten === 0 && maxEvalShanten === 0 && evalCandidates.length > 0 && evalCandidates.every(c => c.ukeire === 0)) {
+          for (let i = 0; i < allCandidates.length; i++) {
+            const c = allCandidates[i];
+            if (c.shantenAfter !== 1) continue;
+            evaluateCandidate(c);
+          }
         }
       }
 
@@ -19456,10 +19584,13 @@
         if (t >= 0 && t < 34) counts14[t]++;
       }
 
-      const overridePolicy = (opts && opts.overridePolicy && typeof opts.overridePolicy === 'object') ? opts.overridePolicy : null;
-      let policy = overridePolicy || ((isValidSeat && seatRoundPolicies && seatRoundPolicies[seatRel] && seatRoundPolicies[seatRel].source === 'linear_lv3')
+      const overridePolicy = (opts && opts.overridePolicy && typeof opts.overridePolicy === 'object')
+        ? _normalizePolicyForLv3Execution(opts.overridePolicy, seatView.turn)
+        : null;
+      const storedSeatPolicy = (isValidSeat && seatRoundPolicies && _isAcceptedLv3RoundPolicy(seatRoundPolicies[seatRel]))
         ? seatRoundPolicies[seatRel]
-        : null);
+        : null;
+      let policy = overridePolicy || (storedSeatPolicy ? _normalizePolicyForLv3Execution(storedSeatPolicy, seatView.turn) : null);
 
       if (!policy) {
         const ly14 = evaluateLightYakuShanten(counts14, seatAnkans, seatMelds, seatWind, bakaze);
@@ -19474,7 +19605,7 @@
       const defCtx = (opts && opts.defCtx) ? opts.defCtx : buildSeatDefenseContext(seatRel, remainingCounts);
       const threatCount = defCtx.highThreatSeats.length;
       const riichiThreatCount = defCtx.riichiSeats.length;
-      const openingMode = policy.mode || 'pure_tenari';
+      const openingMode = (policy.mode === 'kan_ori' || policy.mode === 'target_score') ? policy.mode : 'pure_tenari';
       const targetHan = policy.targetHan !== undefined ? policy.targetHan : null;
       const allowCallsPlanned = Boolean(policy.allowCallsPlanned);
 
@@ -20173,74 +20304,204 @@
     };
   }
 
-  const OPENING_POLICY_MODES = new Set(['tenari', 'target_score', 'kan_ori']);
+  const OPENING_POLICY_MODES = new Set(['tenari', 'pure_tenari', 'target_score', 'kan_ori']);
   const OPENING_POLICY_TARGET_GROUPS = new Set(['none', 'pinfu', 'color', 'toitoi', 'chanta']);
+
+  function _isExternalOpeningPolicySource(source) {
+    return source === 'llm_opening_policy' || source === 'llm_opening_policy_fallback';
+  }
+
+  function _isAcceptedLv3RoundPolicy(pol) {
+    if (!pol || typeof pol !== 'object' || Array.isArray(pol)) return false;
+    return pol.source === 'linear_lv3' || _isExternalOpeningPolicySource(pol.source);
+  }
+
+  function _resolveOpeningPolicyLinearLevel(seatRel) {
+    // opening_policy の既定実行エンジンは Lv.3（linearLevel === 2 が明示指定された場合のみ Lv.2 互換経路）
+    return getSeatLinearLevel(seatRel) === 2 ? 2 : 3;
+  }
+
+  function _mapHanToLv3TargetHan(rawHan) {
+    if (rawHan === null || rawHan === undefined || rawHan === '') return null;
+    const n = Number(rawHan);
+    if (!Number.isFinite(n)) return null;
+    const rounded = Math.max(1, Math.min(13, Math.round(n)));
+    if (rounded <= 1) return 1;
+    if (rounded >= 6) return 6;
+    return 4;
+  }
+
+  function _parseOpeningPolicyBoolean(val) {
+    if (typeof val === 'boolean') return val;
+    if (typeof val === 'number') return val !== 0 && Number.isFinite(val);
+    if (typeof val === 'string') {
+      const s = val.trim().toLowerCase();
+      if (s === 'true' || s === '1') return true;
+      if (s === 'false' || s === '0' || s === '') return false;
+    }
+    return false;
+  }
+
+  /**
+   * Policy 専用正規化（1打 Action 用フィールド action/tile/discard/declareRiichi/riichi/opponentRead 等は一切混入させない）
+   */
+  function _normalizePolicyForLv3Execution(rawPol, defaultDecidedTurn = 1) {
+    if (!rawPol || typeof rawPol !== 'object' || Array.isArray(rawPol)) return null;
+    const rawMode = typeof rawPol.mode === 'string' ? rawPol.mode.trim() : '';
+    const mode = (rawMode === 'target_score' || rawMode === 'kan_ori') ? rawMode : 'pure_tenari';
+
+    let targetGroup = typeof rawPol.targetGroup === 'string' ? rawPol.targetGroup.trim() : 'none';
+    if (!OPENING_POLICY_TARGET_GROUPS.has(targetGroup) || mode !== 'target_score') {
+      targetGroup = 'none';
+    }
+
+    const hasTargetHan = (
+      rawPol.targetHan !== undefined &&
+      rawPol.targetHan !== null &&
+      rawPol.targetHan !== '' &&
+      Number.isFinite(Number(rawPol.targetHan))
+    );
+    const hasMinHan = (
+      rawPol.minHan !== undefined &&
+      rawPol.minHan !== null &&
+      rawPol.minHan !== '' &&
+      Number.isFinite(Number(rawPol.minHan))
+    );
+
+    const defaultMinHan = (mode === 'target_score') ? 4 : 1;
+    let minHan = defaultMinHan;
+    if (hasMinHan) {
+      minHan = Math.max(1, Math.min(13, Math.round(Number(rawPol.minHan))));
+    } else if (hasTargetHan) {
+      minHan = Math.max(1, Math.min(13, Math.round(Number(rawPol.targetHan))));
+    }
+
+    let targetHan = null;
+    if (mode === 'target_score') {
+      targetHan = hasTargetHan
+        ? (_mapHanToLv3TargetHan(rawPol.targetHan) || 4)
+        : (_mapHanToLv3TargetHan(minHan) || 4);
+    }
+
+    const defaultPushBias = (mode === 'kan_ori') ? -1 : 0;
+    const rawPushBias = Number(rawPol.pushBias);
+    const pushBias = Number.isFinite(rawPushBias)
+      ? Math.max(-1, Math.min(1, Math.round(rawPushBias)))
+      : defaultPushBias;
+
+    const allowCalls = (mode === 'kan_ori') ? false : _parseOpeningPolicyBoolean(rawPol.allowCalls);
+    const allowCallsPlanned = (mode === 'kan_ori')
+      ? false
+      : (rawPol.allowCallsPlanned !== undefined ? _parseOpeningPolicyBoolean(rawPol.allowCallsPlanned) : allowCalls);
+
+    const decidedAtTurn = Number.isFinite(Number(rawPol.decidedAtTurn))
+      ? Math.max(1, Math.round(Number(rawPol.decidedAtTurn)))
+      : (Number.isFinite(Number(defaultDecidedTurn)) ? Math.max(1, Math.round(Number(defaultDecidedTurn))) : 1);
+
+    const normalized = {
+      mode,
+      targetHan,
+      minHan,
+      targetGroup,
+      pushBias,
+      allowCalls,
+      allowCallsPlanned,
+      source: (typeof rawPol.source === 'string' && rawPol.source) ? rawPol.source : 'linear_lv3',
+      decidedAtTurn,
+      reason: sanitizeAgentExcerpt(rawPol.reason, 240)
+    };
+    if (rawPol.fallback === true) {
+      normalized.fallback = true;
+    }
+    if (typeof rawPol.fallbackReasonCode === 'string' && rawPol.fallbackReasonCode) {
+      normalized.fallbackReasonCode = rawPol.fallbackReasonCode;
+    }
+    if (Number.isFinite(rawPol.requiredPoints) && rawPol.requiredPoints > 0) {
+      normalized.requiredPoints = rawPol.requiredPoints;
+    }
+    return normalized;
+  }
 
   function _sanitizeOpeningPolicyPayload(rawPolicy, decidedAtTurn = 1) {
     if (!rawPolicy || typeof rawPolicy !== 'object' || Array.isArray(rawPolicy)) {
       return { ok: false, reasonCode: 'AG-INVALID-POLICY', policy: null };
     }
-    const mode = typeof rawPolicy.mode === 'string' ? rawPolicy.mode.trim() : '';
-    if (!OPENING_POLICY_MODES.has(mode)) {
+    const rawMode = typeof rawPolicy.mode === 'string' ? rawPolicy.mode.trim() : '';
+    if (!OPENING_POLICY_MODES.has(rawMode)) {
       return { ok: false, reasonCode: 'AG-INVALID-POLICY', policy: null };
     }
-    let targetGroup = typeof rawPolicy.targetGroup === 'string' ? rawPolicy.targetGroup.trim() : 'none';
-    if (!OPENING_POLICY_TARGET_GROUPS.has(targetGroup)) targetGroup = 'none';
-    if (mode !== 'target_score') targetGroup = 'none';
-
-    const defaultMinHan = (mode === 'target_score') ? 4 : 1;
-    const rawMinHan = Number(rawPolicy.minHan);
-    const minHan = Number.isFinite(rawMinHan)
-      ? Math.max(1, Math.min(13, Math.round(rawMinHan)))
-      : defaultMinHan;
-
-    const defaultPushBias = (mode === 'kan_ori') ? -1 : 0;
-    const rawPushBias = Number(rawPolicy.pushBias);
-    const pushBias = Number.isFinite(rawPushBias)
-      ? Math.max(-1, Math.min(1, Math.round(rawPushBias)))
-      : defaultPushBias;
-
-    const allowCalls = Boolean(rawPolicy.allowCalls);
-    const reason = sanitizeAgentExcerpt(rawPolicy.reason, 240);
+    const safeTurn = Number.isFinite(Number(decidedAtTurn)) ? Math.max(1, Math.round(Number(decidedAtTurn))) : 1;
+    const policy = _normalizePolicyForLv3Execution({
+      mode: rawMode,
+      targetGroup: rawPolicy.targetGroup,
+      minHan: rawPolicy.minHan,
+      targetHan: rawPolicy.targetHan,
+      pushBias: rawPolicy.pushBias,
+      allowCalls: rawPolicy.allowCalls,
+      allowCallsPlanned: rawPolicy.allowCallsPlanned,
+      source: 'llm_opening_policy',
+      decidedAtTurn: safeTurn,
+      reason: rawPolicy.reason
+    }, safeTurn);
 
     return {
       ok: true,
       reasonCode: null,
-      policy: {
-        mode,
-        targetGroup,
-        minHan,
-        pushBias,
-        allowCalls,
-        source: 'llm_opening_policy',
-        decidedAtTurn: Number.isFinite(Number(decidedAtTurn)) ? Math.max(1, Math.round(Number(decidedAtTurn))) : 1,
-        reason
-      }
+      policy
     };
   }
 
   function _buildFallbackOpeningPolicy(seatRel, seatView, decidedAtTurn, fallbackReasonCode) {
-    const strat = getOpponentStrategyMode(seatRel);
-    let basePolicy;
-    if (strat === 'top_diff' && seatView) {
-      basePolicy = decideTopDiffPolicy(seatView);
-    } else {
-      basePolicy = {
-        mode: 'tenari',
-        targetGroup: 'none',
-        minHan: 1,
-        pushBias: 0,
-        allowCalls: false,
-        decidedAtTurn: Number.isFinite(Number(decidedAtTurn)) ? Math.max(1, Math.round(Number(decidedAtTurn))) : 1,
-        reason: `LLM配牌方針フォールバック(${fallbackReasonCode})→Lv.2静的方針`
+    const safeTurn = Number.isFinite(Number(decidedAtTurn)) ? Math.max(1, Math.round(Number(decidedAtTurn))) : 1;
+    const execLv = _resolveOpeningPolicyLinearLevel(seatRel);
+
+    if (execLv === 2) {
+      const strat = getOpponentStrategyMode(seatRel);
+      let basePolicy;
+      if (strat === 'top_diff' && seatView) {
+        basePolicy = decideTopDiffPolicy(seatView);
+      } else {
+        basePolicy = {
+          mode: 'tenari',
+          targetGroup: 'none',
+          minHan: 1,
+          targetHan: null,
+          pushBias: 0,
+          allowCalls: false,
+          allowCallsPlanned: false,
+          decidedAtTurn: safeTurn,
+          reason: `LLM配牌方針フォールバック(${fallbackReasonCode})→Lv.2静的方針`
+        };
+      }
+      return {
+        ...basePolicy,
+        source: 'llm_opening_policy_fallback',
+        fallback: true,
+        fallbackReasonCode
       };
     }
-    return {
-      ...basePolicy,
+
+    const lv3Base = seatView
+      ? decideLv3OpeningPolicy(seatView)
+      : {
+        mode: 'pure_tenari',
+        targetHan: null,
+        targetGroup: 'none',
+        pushBias: 0,
+        allowCalls: false,
+        allowCallsPlanned: false,
+        decidedAtTurn: safeTurn,
+        reason: '未展開手牌既定手なり'
+      };
+    return _normalizePolicyForLv3Execution({
+      ...lv3Base,
+      minHan: lv3Base.targetHan || 1,
+      decidedAtTurn: safeTurn,
+      reason: `LLM配牌方針フォールバック(${fallbackReasonCode})→Lv.3局方針(${lv3Base.reason || ''})`,
       source: 'llm_opening_policy_fallback',
       fallback: true,
       fallbackReasonCode
-    };
+    }, safeTurn);
   }
 
   function sanitizeAgentReasonCode(code, defaultCode = 'AG-FALLBACK') {
@@ -20325,12 +20586,13 @@
 
         seatRoundPolicies[seatRel] = resolvedPolicy;
 
-        const lv2Res = seatView
-          ? LinearLv2Agent.decide(seatView)
+        const execAgent = _resolveOpeningPolicyLinearLevel(seatRel) === 2 ? LinearLv2Agent : LinearLv3Agent;
+        const execRes = seatView
+          ? execAgent.decide(seatView)
           : { tile: pad.drawnTile, riichi: false, isTsumogiri: isAlreadyRiichi, source: 'fallback', reasonCode: 'AG-UNMATERIALIZED-HAND' };
         const traceSource = isPolicyFallback ? 'llm_opening_policy_fallback' : 'llm_opening_policy';
         const appliedPolicyDecision = {
-          ...lv2Res,
+          ...execRes,
           source: traceSource,
           ...(isPolicyFallback ? { fallback: true, reasonCode: policyFallbackCode } : {})
         };
@@ -20366,7 +20628,7 @@
           fallback: isPolicyFallback,
           reasonCode: isPolicyFallback ? policyFallbackCode : null,
           reasonExcerpt: policyReasonExcerpt,
-          ...(lv2Res && lv2Res.trace ? { trace: lv2Res.trace } : {})
+          ...(execRes && execRes.trace ? { trace: execRes.trace } : {})
         });
 
         const declaredRiichiNowPol = Boolean(appliedPolicyDecision.riichi && !wasRiichiBeforePol);
@@ -20616,14 +20878,17 @@
       return LinearBaselineAgent.decide(view, opts);
     }
     if (mode === 2) {
+      const llmFreq = getOpponentLlmCallFrequency();
       if (isPostMeld) {
         const view = buildSeatView(seatRel, drawnTile, drawnWallPos, opts);
         if (!view) {
           return { tile: pickSafeOppFallback(), riichi: false, source: 'fallback', reasonCode: 'AG-UNMATERIALIZED-HAND' };
         }
+        if (llmFreq === 'opening_policy' && _resolveOpeningPolicyLinearLevel(seatRel) === 3) {
+          return LinearLv3Agent.decide(view, opts);
+        }
         return LinearLv2Agent.decide(view, opts);
       }
-      const llmFreq = getOpponentLlmCallFrequency();
       if (llmFreq === 'opening_policy') {
         if (!seatRoundPolicies[seatRel]) {
           return { pending: true, kind: 'opening_policy', source: 'llm_opening_policy' };
@@ -20632,7 +20897,10 @@
         if (!view) {
           return { tile: pickSafeOppFallback(), riichi: false, source: 'fallback', reasonCode: 'AG-UNMATERIALIZED-HAND' };
         }
-        return LinearLv2Agent.decide(view, opts);
+        if (_resolveOpeningPolicyLinearLevel(seatRel) === 2) {
+          return LinearLv2Agent.decide(view, opts);
+        }
+        return LinearLv3Agent.decide(view, opts);
       }
       const freq = getOpponentCallFrequency();
       if (freq === 'smart') {
@@ -22550,9 +22818,11 @@
     };
 
     // 局方針 seatRoundPolicies[seatRel] を確保（readOnly時は一切参照・書込せず純粋評価）
-    let policy = overridePolicy || ((!readOnly && seatRoundPolicies && seatRoundPolicies[seatRel] && seatRoundPolicies[seatRel].source === 'linear_lv3')
+    const normOverridePol = overridePolicy ? _normalizePolicyForLv3Execution(overridePolicy, beforeSeatView.turn) : null;
+    const storedRoundPol = (!readOnly && seatRoundPolicies && _isAcceptedLv3RoundPolicy(seatRoundPolicies[seatRel]))
       ? seatRoundPolicies[seatRel]
-      : null);
+      : null;
+    let policy = normOverridePol || (storedRoundPol ? _normalizePolicyForLv3Execution(storedRoundPol, beforeSeatView.turn) : null);
     if (!policy) {
       policy = decideLv3OpeningPolicy(beforeSeatView, lyBefore, scoreCtx);
       if (!readOnly) {
@@ -22564,8 +22834,19 @@
       }
     }
 
+    const isExternalOpeningPolicy = Boolean(policy && _isExternalOpeningPolicySource(policy.source));
+
     // 守備コンテキスト ＆ Lv.3 動的フェーズ評価（撤退・守備フェーズ中は鳴き強制マスク）
     const defCtx = buildSeatDefenseContext(seatRel, visibleCounts);
+    if (!bypassSeatAiGuard && isExternalOpeningPolicy && policy.allowCalls !== true) {
+      return emptyDiag('policy_calls_disabled', {
+        policy,
+        dyn: null,
+        defCtx,
+        scoreCtx,
+        beforeShanten
+      });
+    }
     if (policy.mode === 'kan_ori') {
       return emptyDiag('opening_kan_ori', {
         policy,
@@ -22807,7 +23088,49 @@
         let chosenSystem = prof.bestRoute.system;
         let chosenTag = prof.bestRoute.yakuTag;
 
-        if (policyMode === 'target_score' && targetHan === 1) {
+        if (isExternalOpeningPolicy) {
+          // 外部配牌方針 (llm_opening_policy) 用の安手ポンテン防止・満貫維持ガード:
+          // 1) 明確な終局・アガリトップ/飛び回避条件 (target_score && targetHan === 1)
+          // 2) 高打点維持（満貫確定系 かつ 方針 targetGroup 整合・ドラ切り安手落ち禁止）
+          if (policyMode === 'target_score' && targetHan === 1) {
+            const menzen1ShantenBadWaitBlock = Boolean(
+              beforeShanten === 1 && isMenzen && minAfterShanten === 0 && afterUkeire < 2 && beforeUkeire >= 8
+            );
+            if (prof.bestRoute.yakuHan >= 1 && !menzen1ShantenBadWaitBlock) {
+              allowed = true;
+              chosenSystem = 'target_1han';
+            }
+          } else {
+            const reqManganHan = (policyMode === 'target_score' && targetHan === 6) ? 6 : 4;
+            if (manganRoute && manganRoute.effHan >= reqManganHan) {
+              const menzen1ShOk = !(beforeShanten <= 1 && isMenzen) ||
+                (minAfterShanten === 0 && afterUkeire >= 2) ||
+                (afterUkeire >= beforeUkeire);
+              const hasStrictManganCore = Boolean(
+                manganRoute.confirmedHan >= 3 ||
+                doraTotal >= 3 ||
+                prof.honitsuStrict ||
+                prof.chinitsuStrict ||
+                prof.toitoiStrict ||
+                prof.junchantaStrict
+              );
+              const pGroup = policy.targetGroup || 'none';
+              const groupAlignedOrConfirmedMangan = Boolean(
+                pGroup === 'none' ||
+                pGroup === 'pinfu' ||
+                manganRoute.confirmedHan >= reqManganHan ||
+                (pGroup === 'color' && (prof.honitsuStrict || prof.chinitsuStrict)) ||
+                (pGroup === 'toitoi' && prof.toitoiStrict) ||
+                (pGroup === 'chanta' && (prof.junchantaStrict || lyAfter.chanta === minAfterShanten))
+              );
+              if (menzen1ShOk && hasStrictManganCore && groupAlignedOrConfirmedMangan) {
+                allowed = true;
+                chosenSystem = manganRoute.system;
+                chosenTag = manganRoute.yakuTag;
+              }
+            }
+          }
+        } else if (policyMode === 'target_score' && targetHan === 1) {
           // 1. target_score(1): 1,000点条件（オーラス微差 / 逃げ手 / 飛び回避）
           const menzen1ShantenBadWaitBlock = Boolean(
             beforeShanten === 1 && isMenzen && minAfterShanten === 0 && afterUkeire < 2 && beforeUkeire >= 8
@@ -22981,14 +23304,31 @@
     };
   }
 
+  function _canSeatUseLv3DeterministicMeldCalls(seatRel) {
+    if (!Number.isInteger(seatRel) || seatRel < 0 || seatRel > 3) return false;
+    if (seatRel === 0 && !isSeat0AiEnabled()) return false;
+    // 最上位安全制限: UI 側の確定鳴き許可トグルが OFF の場合は LLM allowCalls: true でも絶対に鳴かせない
+    if (!getSeatAllowDeterministicCalls(seatRel)) return false;
+
+    const mode = getSeatAgentMode(seatRel);
+    if (mode === 1) {
+      if (getSeatLv2Mode(seatRel) === 'casual_weak') return false;
+      return getSeatLinearLevel(seatRel) === 3;
+    }
+    if (mode === 2) {
+      if (getOpponentLlmCallFrequency() !== 'opening_policy') return false;
+      if (_resolveOpeningPolicyLinearLevel(seatRel) !== 3) return false;
+      const pol = seatRoundPolicies && seatRoundPolicies[seatRel];
+      if (!_isAcceptedLv3RoundPolicy(pol)) return false;
+      if (pol.allowCalls !== true || pol.mode === 'kan_ori') return false;
+      return true;
+    }
+    return false;
+  }
+
   function decideLv3DeterministicMeldCall(seatRel, tile, fromSeat, options = null) {
     if (_isHeadlessReplayActive) return null;
-    if (!Number.isInteger(seatRel) || seatRel < 0 || seatRel > 3) return null;
-    if (seatRel === 0 && !isSeat0AiEnabled()) return null;
-    if (getSeatAgentMode(seatRel) !== 1) return null;
-    if (getSeatLv2Mode(seatRel) === 'casual_weak') return null;
-    if (getSeatLinearLevel(seatRel) !== 3) return null;
-    if (!getSeatAllowDeterministicCalls(seatRel)) return null;
+    if (!_canSeatUseLv3DeterministicMeldCalls(seatRel)) return null;
 
     const res = _evaluateLv3DeterministicMeldCallCore(seatRel, tile, fromSeat, options, { readOnly: false });
     return res ? res.decision : null;
@@ -23272,7 +23612,7 @@
     const threatCount = trace.threatCount !== undefined ? trace.threatCount : defCtx.highThreatSeats.length;
     const riichiThreatCount = trace.riichiThreatCount !== undefined ? trace.riichiThreatCount : defCtx.riichiSeats.length;
     const topCand = (Array.isArray(trace.topCandidates) && trace.topCandidates.length > 0) ? trace.topCandidates[0] : null;
-    const isTenpaiAfter = Boolean(topCand && topCand.shantenAfter === 0);
+    const isTenpaiAfter = Boolean(topCand && topCand.shantenAfter === 0 && topCand.ukeire > 0);
     const tileName = formatAdviceTileName(recommendedTile, recommendedIsRed);
 
     let summaryText = '';
@@ -23374,8 +23714,8 @@
       return matched || pool[0];
     }
 
-    // Step C-2: Lv.3.5 確定鳴き判断エンジン（allowDeterministicCallsBySeat[seatRel] === true 時のみ稼働）
-    if (getSeatAgentMode(seatRel) === 1 && getSeatLinearLevel(seatRel) === 3 && getSeatAllowDeterministicCalls(seatRel)) {
+    // Step C-2 / Step B-1: Lv.3.5 確定鳴き判断エンジン（UI トグル ON かつ Mode 1 Lv.3 または Mode 2 opening_policy allowCalls:true 時のみ稼働）
+    if (_canSeatUseLv3DeterministicMeldCalls(seatRel)) {
       return decideLv3DeterministicMeldCall(seatRel, tile, fromSeat, meldOpts);
     }
 
@@ -36898,7 +37238,7 @@
       const mdl = _llmHostConfig.model || def.defaultModel;
       const endpointUrl = _llmHostConfig.endpointUrl || def.endpoint;
       const apiKey = String(getActiveLlmApiKey(prov) || '').trim();
-      const timeoutSec = Math.max(10, Number(_llmHostConfig.timeoutSec) || 20);
+      const timeoutSec = Math.max(10, Number(_llmHostConfig.timeoutSec) || 45);
       const imgCount = Array.isArray(imagesSnapshot) ? imagesSnapshot.length : 0;
 
       const { systemPrompt, userPrompt } = _buildRoom3CommandBarPrompts(promptText, imgCount);
@@ -36917,7 +37257,7 @@
           systemPrompt,
           userPrompt,
           images: imagesSnapshot,
-          maxTokens: 2048,
+          maxTokens: 4096,
           timeoutSec,
           externalController: controller,
           responseParser: parseLlmCommandBatchResponse
@@ -37865,7 +38205,7 @@
         if (guideModalEl && typeof guideModalEl.querySelector === 'function') {
           const gH3 = guideModalEl.querySelector('h3');
           if (gH3 && typeof gH3.textContent === 'string' && gH3.textContent.includes('データ規格リファレンス')) {
-            gH3.textContent = '東雲牌譜ベンチ — 使い方・規約・FAQ (v3.31)';
+            gH3.textContent = '東雲牌譜ベンチ — 使い方・規約・FAQ (v3.32)';
           }
           const gP = guideModalEl.querySelector('p');
           if (gP && typeof gP.textContent === 'string' && gP.textContent.includes('Spec v1.2')) {
@@ -39399,7 +39739,7 @@
           ? getOpponentLlmCallFrequency()
           : (cfg && cfg.llmCallFrequency === 'opening_policy' ? 'opening_policy' : 'every_turn');
         return freq === 'opening_policy'
-          ? { label: '🌐 ハイブリッドLLM', sub: '配牌LLM→Lv.2', tone: 'text-indigo-300' }
+          ? { label: '🌐 ハイブリッドLLM', sub: '配牌LLM→Lv.3/3.5', tone: 'text-indigo-300' }
           : { label: '🌐 外部AI（LLM）', sub: 'Mode 2', tone: 'text-indigo-300' };
       }
       const lv = (typeof getOpponentLinearLevel === 'function') ? getOpponentLinearLevel(seatRel) : 1;
@@ -48116,38 +48456,40 @@
       '与えられる局面データはあなたの席から見える公開情報のみ（視点マスク済み）です。',
       '必ず legalActions（手牌に存在する合法手）から打牌を1枚選び、以下の厳密なJSONオブジェクトのみを返してください（マークダウン装飾不要）。',
       '{"action":"discard","tile":"5m","declareRiichi":false,"opponentRead":"他家の河・副露・立直からの個別読み","reason":"自手の向聴・打点・安全度を踏まえた手順判断"}',
-      '牌表記はMPSZ（1m-9m,1p-9p,1s-9s,1z-7z、赤5は0m/0p/0s）。'
+      '牌表記はMPSZ（1m-9m,1p-9p,1s-9s,1z-7z［1z=東,2z=南,3z=西,4z=北,5z=白,6z=發,7z=中］、赤5は0m/0p/0s）。'
     ].join('\n');
 
     const DEFAULT_LLM_USER_PROMPT = '以下の視点マスク済み局面データに基づき、最善の打牌・立直判断・個別読み・手順判断をJSONで返答してください。\n\n{{CONTEXT}}';
 
     const DEFAULT_SECOND_OPINION_SYSTEM_PROMPT = [
       'あなたは日本式4人麻雀の戦術解説・何切るアドバイザーです。',
-      '与えられる自家視点の公開局面JSON（mjsim.agent-context.v1）に基づき、他家の河・副露・立直からの「個別読み」と、自手の期待値・手順判断を分析し、以下の厳密なJSONオブジェクトのみを返してください。',
+      '与えられる自家視点の公開局面JSON（mjsim.agent-context.v1）および確定事実サマリ（selfAnalysisSummary）に基づき、他家の河・副露・立直からの「個別読み」と、自手の期待値・手順判断を分析し、以下の厳密なJSONオブジェクトのみを返してください。',
+      '確定事実（selfAnalysisSummary 内の向聴数・isKaratenZero・waitFacts・safetyFact / defenseContextFacts）を厳密に尊重し、これらと矛盾しない打牌選定および reason 記述を行ってください。',
       '{"action":"discard","tile":"5m","declareRiichi":false,"opponentRead":"他家の河・副露・立直からの個別読み","reason":"自手の向聴・打点・安全度を踏まえた手順判断"}',
-      '牌表記はMPSZ（赤5は0m/0p/0s）。'
+      '牌表記はMPSZ（1m-9m,1p-9p,1s-9s,1z-7z［1z=東,2z=南,3z=西,4z=北,5z=白,6z=發,7z=中］、赤5は0m/0p/0s）。'
     ].join('\n');
 
-    /** Step 2-4b: 1局面解説モード（麻雀講師4段構成解説）システム＆ユーザープロンプト */
+    /** Step 2-4b / Step B-2: 1局面解説モード（Fact限定・中立4段構成解説）システム＆ユーザープロンプト */
     const DEFAULT_POSITION_EXPLAIN_SYSTEM_PROMPT = [
       'あなたは日本式4人麻雀の上級麻雀講師・戦術解説者です。',
-      '与えられる自家視点の公開局面JSON（手牌・河・ドラ・点数・向聴・受入サマリ・自家Lv.3.5診断サマリ等）に基づき、学習者が1局面の思考プロセスを体系的に理解できるよう、以下の4段構成でわかりやすく丁寧に解説してください。',
-      '①局面の状況整理（場風・自風・巡目・点数状況・ドラ・他家の河/副露/立直による脅威度）',
-      '②手組の狙いと候補比較（現在の向聴数・受入枚数・狙う手役と打点・主要候補打牌の比較）',
-      '③押し引き・守備基準（現物・スジ・安全度・放銃リスクを踏まえた押し引きラインと撤退条件）',
-      '④結論のひとこと（この1打の最終方針を簡潔にまとめるひとこと）',
+      '盤面計算エンジンが算出した確定事実サマリ（向聴数・受入・空聴フラグ・待ち牌別の確定成立役・確定安全度事実・盤面守備事実）と自家視点の公開盤面のみに基づき、特定の推奨案へ追随・反論するのではなく、有力候補の比較・リスク・条件戦上の意味を中立かつ客観的に以下の4段構成で解説してください。',
+      '確定事実（selfAnalysisSummary 内の shanten / topDiscardCandidates の isKaratenZero・waitFacts・safetyFact / defenseContextFacts）を厳密に尊重し、成立役・ダマロン可否・空聴有無・現物やスジ等の安全度事実と矛盾する推測を行わないでください。',
+      '①局面の状況整理（場風・自風・巡目・点数状況と条件戦上の意味・ドラ・他家の河/副露/立直による脅威度）',
+      '②手組の狙いと候補比較（確定向聴数・受入枚数・空聴フラグ・待ち牌別の確定成立役と打点を踏まえた有力候補打牌の客観比較）',
+      '③押し引き・守備基準（現物・壁・スジ・残存スジ数等の確定安全度事実を踏まえた各選択肢のリスク比較と押し引き・撤退基準）',
+      '④結論のひとこと（局面の要点と選択肢のトレードオフを中立・簡潔にまとめるひとこと）',
       '必ず以下の厳密なJSONオブジェクト単体のみを返してください（マークダウン装飾不要）。',
       '{"situationSummary":"①局面の状況整理の本文","handPlanAndCandidates":"②手組の狙いと候補比較の本文","pushPullDefense":"③押し引き・守備基準の本文","conclusionOneLiner":"④結論のひとこと"}',
-      '牌表記はMPSZ（1m-9m,1p-9p,1s-9s,1z-7z、赤5は0m/0p/0s）または漢字牌名を併用して明瞭に記すこと。'
+      '牌表記はMPSZ（1m-9m,1p-9p,1s-9s,1z-7z［1z=東,2z=南,3z=西,4z=北,5z=白,6z=發,7z=中］、赤5は0m/0p/0s）または漢字牌名を併用して明瞭に記すこと。'
     ].join('\n');
 
-    const DEFAULT_POSITION_EXPLAIN_USER_PROMPT = '以下の自家視点マスク済み局面データおよび診断サマリに基づき、①局面の状況整理・②手組の狙いと候補比較・③押し引き・守備基準・④結論のひとこと の4段構成で1局面解説JSONを返答してください。\n\n{{CONTEXT}}';
+    const DEFAULT_POSITION_EXPLAIN_USER_PROMPT = '以下の自家視点マスク済み公開盤面データおよび盤面計算エンジンが算出した確定事実サマリ（向聴・受入・空聴フラグ・待ち別成立役・安全度）のみに基づき、特定の推奨案へ追随・反論するのではなく、有力候補の比較・リスク・条件戦上の意味を中立かつ客観的に ①局面の状況整理・②手組の狙いと候補比較・③押し引き・守備基準・④結論のひとこと の4段構成で1局面解説JSONを返答してください。\n\n{{CONTEXT}}';
 
     /** Step 6-3: Prompt C — ハイブリッド代打ち（opening_policy）配牌局方針決定用システムプロンプト */
     const DEFAULT_OPENING_POLICY_SYSTEM_PROMPT = [
       'あなたは日本式4人麻雀の上級代打ちAI（配牌局方針プランナー）です。',
       '与えられる視点マスク済み配牌コンテキスト（schema: "mjsim.opening-policy-request.v1"）と openingMetrics（minShanten, doraTotal, topDiff, nextUpDiff, myRank, tobiAlertSeats, groupShanten）に基づき、この1局の進行方針を決定してください。',
-      '以降の毎巡打牌は決定論的 Lv.2 エンジンがこの方針を引き継いで高速実行します。',
+      '以降の毎巡打牌は決定論的 Lv.3 / Lv.3.5 エンジンがこの方針を引き継いで高速実行します。',
       '必ず以下の厳密なJSONオブジェクト単体のみを返してください（マークダウン装飾や解説文は一切不要）。',
       '{"mode":"tenari","targetGroup":"none","minHan":1,"pushBias":0,"allowCalls":false,"reason":"点差・局況・ドラ・配牌向聴を踏まえた簡潔な方針理由"}',
       '規約:',
@@ -48201,12 +48543,55 @@
       openai_compatible: ''
     };
 
+    function _normalizeGeminiThinkingLevel(val) {
+      const s = typeof val === 'string' ? val.trim().toLowerCase() : '';
+      return (s === 'minimal' || s === 'low' || s === 'medium' || s === 'high' || s === 'auto') ? s : 'minimal';
+    }
+
+    function _buildGeminiThinkingConfig(modelName, level) {
+      const norm = _normalizeGeminiThinkingLevel(level);
+      if (norm === 'auto') return null;
+      const m = String(modelName || '').trim().toLowerCase();
+      if (!m) return null;
+
+      // Gemini 2.5 系は thinkingBudget を使用（2.5 Pro は 0 不可のため下限 128）
+      if (/^gemini-2\.5(?:-|$)/.test(m)) {
+        const isPro = /-pro(?:-|$)/.test(m);
+        const budgetMap = {
+          minimal: isPro ? 128 : 0,
+          low: 1024,
+          medium: 4096,
+          high: 8192
+        };
+        return { thinkingBudget: budgetMap[norm] };
+      }
+
+      // Gemini 3 / 3.5 / 4 系は thinkingLevel を使用（-pro / 3.8+ / 4+ は MINIMAL 非対応のため LOW へ安全丸め）
+      const verMatch = m.match(/^gemini-(\d+)(?:\.(\d+))?(?:-|$)/);
+      if (verMatch) {
+        const major = Number(verMatch[1]);
+        const minor = verMatch[2] !== undefined ? Number(verMatch[2]) : 0;
+        if (major >= 3) {
+          const isProOrNewer = /-pro(?:-|$)/.test(m) || major >= 4 || (major === 3 && minor >= 8);
+          let apiLevel = norm.toUpperCase();
+          if (apiLevel === 'MINIMAL' && isProOrNewer) {
+            apiLevel = 'LOW';
+          }
+          return { thinkingLevel: apiLevel };
+        }
+      }
+
+      // 旧世代（1.5 / 2.0 等）および非対応モデル名には thinkingConfig を送らない
+      return null;
+    }
+
     let _llmHostConfig = {
       provider: 'gemini',
       model: 'gemini-3.5-flash-lite',
       endpointUrl: 'http://localhost:11434/v1/chat/completions',
       contextFormat: 'json',
-      timeoutSec: 20,
+      geminiThinkingLevel: 'minimal',
+      timeoutSec: 45,
       rateCapPerRound: 30,
       systemPrompt: DEFAULT_LLM_SYSTEM_PROMPT,
       userPrompt: DEFAULT_LLM_USER_PROMPT
@@ -48281,6 +48666,7 @@
               if (typeof a.model === 'string' && a.model.trim()) _llmHostConfig.model = a.model.trim();
               if (typeof a.endpointUrl === 'string' && a.endpointUrl.trim()) _llmHostConfig.endpointUrl = a.endpointUrl.trim();
               if (a.contextFormat === 'spec' || a.contextFormat === 'json') _llmHostConfig.contextFormat = a.contextFormat;
+              if (typeof a.geminiThinkingLevel === 'string') _llmHostConfig.geminiThinkingLevel = _normalizeGeminiThinkingLevel(a.geminiThinkingLevel);
               if (Number.isFinite(Number(a.timeoutSec))) _llmHostConfig.timeoutSec = Math.max(3, Math.min(120, Math.round(Number(a.timeoutSec))));
               if (Number.isFinite(Number(a.rateCapPerRound))) _llmHostConfig.rateCapPerRound = Math.max(1, Math.min(200, Math.round(Number(a.rateCapPerRound))));
             }
@@ -48314,6 +48700,7 @@
           model: _llmHostConfig.model,
           endpointUrl: _llmHostConfig.endpointUrl,
           contextFormat: _llmHostConfig.contextFormat,
+          geminiThinkingLevel: _llmHostConfig.geminiThinkingLevel,
           timeoutSec: _llmHostConfig.timeoutSec,
           rateCapPerRound: _llmHostConfig.rateCapPerRound
         },
@@ -48500,6 +48887,8 @@
 
       const fmtEl = $opt('llmContextFormatSelect');
       if (fmtEl) fmtEl.value = _llmHostConfig.contextFormat;
+      const gtEl = $opt('llmGeminiThinkingSelect');
+      if (gtEl) gtEl.value = _normalizeGeminiThinkingLevel(_llmHostConfig.geminiThinkingLevel);
       const toEl = $opt('llmTimeoutSecInput');
       if (toEl) toEl.value = String(_llmHostConfig.timeoutSec);
       const rcEl = $opt('llmRateCapInput');
@@ -48805,7 +49194,7 @@
           stateKey = '2';
           if (llmFreq === 'opening_policy') {
             labelText = 'ハイブリッド';
-            titleText = `${s.name}: ハイブリッド代打ち（配牌方針のみLLM: ${prov} → 2巡目以降Lv.2高速）— ${badgeActionHint}`;
+            titleText = `${s.name}: ハイブリッド代打ち（配牌方針のみLLM: ${prov} → 2巡目以降Lv.3/3.5高速）— ${badgeActionHint}`;
           } else {
             labelText = '外部LLM';
             titleText = `${s.name}: 外部AI（LLM: ${prov}/${freqTag}）— ${badgeActionHint}`;
@@ -48981,6 +49370,11 @@
         if (provider === 'openai_compatible') compatWrap.classList.remove('hidden');
         else compatWrap.classList.add('hidden');
       }
+      const gtWrap = $opt('llmGeminiThinkingWrap');
+      if (gtWrap) {
+        if (provider === 'gemini') gtWrap.classList.remove('hidden');
+        else gtWrap.classList.add('hidden');
+      }
       const epEl = $opt('llmEndpointInput');
       if (epEl) epEl.value = _llmHostConfig.endpointUrl || def.endpoint;
       const keyEl = $opt('llmApiKeyInput');
@@ -49081,6 +49475,7 @@
           const keyEl = $opt('llmApiKeyInput');
           const persistEl = $opt('llmPersistKeyCheckbox');
           const fmtEl = $opt('llmContextFormatSelect');
+          const gtEl = $opt('llmGeminiThinkingSelect');
           const toEl = $opt('llmTimeoutSecInput');
           const rcEl = $opt('llmRateCapInput');
           const sysEl = $opt('llmSystemPromptInput');
@@ -49091,7 +49486,8 @@
           const keyVal = String((keyEl && keyEl.value) || '').trim();
           const persistKey = Boolean(persistEl && persistEl.checked);
           const fmtVal = (fmtEl && fmtEl.value === 'spec') ? 'spec' : 'json';
-          const toSec = Math.max(3, Math.min(120, Math.round(Number((toEl && toEl.value) || 20))));
+          const gtVal = _normalizeGeminiThinkingLevel(gtEl ? gtEl.value : _llmHostConfig.geminiThinkingLevel);
+          const toSec = Math.max(3, Math.min(120, Math.round(Number((toEl && toEl.value) || 45))));
           const rateCap = Math.max(1, Math.min(200, Math.round(Number((rcEl && rcEl.value) || 30))));
           const sysP = String((sysEl && sysEl.value) || '').trim() || DEFAULT_LLM_SYSTEM_PROMPT;
           const usrP = String((usrEl && usrEl.value) || '').trim() || DEFAULT_LLM_USER_PROMPT;
@@ -49101,6 +49497,7 @@
             model: modelVal,
             endpointUrl: epVal,
             contextFormat: fmtVal,
+            geminiThinkingLevel: gtVal,
             timeoutSec: toSec,
             rateCapPerRound: rateCap,
             systemPrompt: sysP,
@@ -49268,7 +49665,7 @@
       return `CORSブロックまたは通信エラーを検知しました（AG-CORS-BLOCKED / ${provider}）。file:// 直開き時のOrigin制限の場合はローカルHTTPサーバ経由での起動、またはローカルLLM（LM Studio: Enable CORS / Ollama: OLLAMA_ORIGINS="*"）をお試しください。機械打ち（標準AI）へ自動切替しました。`;
     }
 
-    async function callExternalLlmApi({ provider, model, endpointUrl, apiKey, systemPrompt, userPrompt, images = null, maxTokens = null, timeoutSec, externalController, responseParser }) {
+    async function callExternalLlmApi({ provider, model, endpointUrl, apiKey, systemPrompt, userPrompt, images = null, maxTokens = null, geminiThinkingLevel = null, timeoutSec, externalController, responseParser }) {
       const startMs = Date.now();
       if (typeof fetch !== 'function') {
         return { ok: false, reasonCode: 'AG-CORS-BLOCKED', latencyMs: 0, errorMessage: 'fetch API unavailable' };
@@ -49280,7 +49677,7 @@
 
       const controller = externalController || (typeof AbortController !== 'undefined' ? new AbortController() : null);
       let timedOut = false;
-      const timeoutMs = Math.max(3000, (Number(timeoutSec) || 20) * 1000);
+      const timeoutMs = Math.max(3000, (Number(timeoutSec) || 45) * 1000);
       const timerId = setTimeout(() => {
         timedOut = true;
         if (controller) {
@@ -49297,10 +49694,11 @@
           : [];
         const resolvedMaxTokens = (Number.isFinite(Number(maxTokens)) && Number(maxTokens) > 0)
           ? Math.round(Number(maxTokens))
-          : 512;
+          : 2048;
 
         if (provider === 'gemini') {
-          url = `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(model || def.defaultModel)}:generateContent`;
+          const geminiModel = model || def.defaultModel;
+          url = `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(geminiModel)}:generateContent`;
           headers['x-goog-api-key'] = apiKey;
           const userParts = [{ text: userPrompt }];
           for (const img of imgList) {
@@ -49311,13 +49709,22 @@
               }
             });
           }
+          const resolvedThinkingLevel = (geminiThinkingLevel !== null && geminiThinkingLevel !== undefined)
+            ? geminiThinkingLevel
+            : (_llmHostConfig && _llmHostConfig.geminiThinkingLevel);
+          const thinkingConfig = _buildGeminiThinkingConfig(geminiModel, resolvedThinkingLevel);
+          const generationConfig = {
+            temperature: 0.2,
+            maxOutputTokens: resolvedMaxTokens,
+            responseMimeType: 'application/json'
+          };
+          if (thinkingConfig) {
+            generationConfig.thinkingConfig = thinkingConfig;
+          }
           bodyObj = {
             systemInstruction: { parts: [{ text: systemPrompt }] },
             contents: [{ role: 'user', parts: userParts }],
-            generationConfig: {
-              temperature: 0.2,
-              responseMimeType: 'application/json'
-            }
+            generationConfig
           };
         } else if (provider === 'anthropic') {
           url = 'https://api.anthropic.com/v1/messages';
@@ -49385,6 +49792,7 @@
           bodyObj = {
             model: model || def.defaultModel,
             temperature: 0.2,
+            max_tokens: resolvedMaxTokens,
             messages: [
               { role: 'system', content: systemPrompt },
               { role: 'user', content: compatUserContent }
@@ -49392,12 +49800,45 @@
           };
         }
 
-        const resp = await fetch(url, {
+        let resp = await fetch(url, {
           method: 'POST',
           headers,
           body: JSON.stringify(bodyObj),
           signal: controller ? controller.signal : undefined
         });
+
+        // Gemini thinkingConfig 世代差による HTTP 400 を安全回避（MINIMAL非対応→LOW→未指定フォールバック）
+        if (
+          provider === 'gemini' &&
+          resp.status === 400 &&
+          bodyObj &&
+          bodyObj.generationConfig &&
+          bodyObj.generationConfig.thinkingConfig
+        ) {
+          const err400Text = await resp.text().catch(() => '');
+          if (/thinking|thinking_level|thinkingLevel|thinking_budget|thinkingBudget/i.test(err400Text)) {
+            const curTc = bodyObj.generationConfig.thinkingConfig;
+            if (curTc.thinkingLevel === 'MINIMAL') {
+              bodyObj.generationConfig.thinkingConfig = { thinkingLevel: 'LOW' };
+              resp = await fetch(url, {
+                method: 'POST',
+                headers,
+                body: JSON.stringify(bodyObj),
+                signal: controller ? controller.signal : undefined
+              });
+            }
+            if (resp.status === 400 && bodyObj.generationConfig.thinkingConfig) {
+              delete bodyObj.generationConfig.thinkingConfig;
+              resp = await fetch(url, {
+                method: 'POST',
+                headers,
+                body: JSON.stringify(bodyObj),
+                signal: controller ? controller.signal : undefined
+              });
+            }
+          }
+        }
+
         const latencyMs = Date.now() - startMs;
 
         if (!resp.ok) {
@@ -49428,7 +49869,12 @@
       } catch (err) {
         const latencyMs = Date.now() - startMs;
         if (timedOut) {
-          return { ok: false, reasonCode: 'AG-TIMEOUT', latencyMs, errorMessage: 'タイムアウト' };
+          return {
+            ok: false,
+            reasonCode: 'AG-TIMEOUT',
+            latencyMs,
+            errorMessage: `タイムアウト (${Math.round(timeoutMs / 1000)}秒) — Gemini思考レベルを minimal / low へ下げるかタイムアウト秒数を延ばしてください`
+          };
         }
         if (err && err.name === 'AbortError') {
           return { ok: false, aborted: true, reasonCode: 'AG-TIMEOUT', latencyMs, errorMessage: '中断されました' };
@@ -49654,7 +50100,7 @@
       if (btn) {
         if (normalized === 'explain') {
           btn.innerHTML = '<span>📖</span> 外部AI（LLM）に1局面解説を聞く';
-          btn.title = '自家視点のマスク済み局面データと診断サマリを外部AI（LLM）へ送り、4段構成の1局面解説を取得します';
+          btn.title = '自家視点のマスク済み局面データと確定事実サマリ（向聴・待ち別成立役・安全度）を外部AI（LLM）へ送り、4段構成の1局面解説を取得します';
         } else {
           btn.innerHTML = '<span>🤖</span> 外部AI（LLM）に何切るを聞く';
           btn.title = '自家視点のマスク済み局面データを外部AI（LLM）へ送り、個別読みと手順判断のセカンドオピニオンを取得します';
@@ -49666,18 +50112,54 @@
       const summary = {};
       try {
         if (typeof hand !== 'undefined' && Array.isArray(hand)) {
+          const fmtTile = (tileId, isRed) => (
+            (typeof formatSingleTileMpsz === 'function' && Number.isInteger(tileId))
+              ? formatSingleTileMpsz(tileId, Boolean(isRed))
+              : String(tileId)
+          );
+          const currentCounts = new Int8Array(34);
+          for (const t of hand) {
+            if (Number.isInteger(t) && t >= 0 && t < 34) currentCounts[t]++;
+          }
+          const willReleaseRedForTile = (tileId) => {
+            if (typeof useRedDora === 'undefined' || !useRedDora) return false;
+            if (typeof isRedFiveTileId !== 'function' || !isRedFiveTileId(tileId)) return false;
+            if (typeof isHandIndexRed === 'function') {
+              let totalCnt = 0;
+              let redCnt = 0;
+              for (let hi = 0; hi < hand.length; hi++) {
+                if (hand[hi] === tileId) {
+                  totalCnt++;
+                  if (isHandIndexRed(hi)) redCnt++;
+                }
+              }
+              return totalCnt > 0 && totalCnt <= redCnt;
+            }
+            return false;
+          };
+
           let comp = null;
           if (typeof evaluateCompositeShanten === 'function') {
             comp = evaluateCompositeShanten(hand, ankanTiles, openMelds);
             if (comp) {
               summary.shanten = {
-                best: comp.best,
-                standard: comp.standard,
-                chiitoi: comp.chiitoi,
+                best: comp.overall !== undefined ? comp.overall : comp.best,
+                standard: comp.regular !== undefined ? comp.regular : comp.standard,
+                chiitoi: comp.chitoi !== undefined ? comp.chitoi : comp.chiitoi,
                 kokushi: comp.kokushi
               };
             }
           }
+
+          let defCtx = null;
+          try {
+            if (typeof getDefenseBoardContext === 'function') {
+              defCtx = getDefenseBoardContext(currentCounts);
+            }
+          } catch (_) {
+            defCtx = null;
+          }
+
           const expectedFull = (typeof getExpectedFullHandLen === 'function') ? getExpectedFullHandLen() : 14;
           if (
             hand.length === expectedFull &&
@@ -49688,36 +50170,234 @@
             const remCounts = getRemainingWallCounts();
             const cands = calculateUkeireForDiscards(hand, remCounts, comp, ankanTiles, openMelds, kuikaeForbiddenTiles);
             if (Array.isArray(cands) && cands.length > 0) {
-              summary.topDiscardCandidates = cands.slice(0, 5).map((c) => ({
-                tile: (typeof formatSingleTileMpsz === 'function' && Number.isInteger(c.discardTile))
-                  ? formatSingleTileMpsz(c.discardTile, Boolean(c.isRedDiscard))
-                  : String(c.discardTile),
-                shantenAfter: c.shantenAfter,
-                totalUkeire: c.totalUkeire,
-                ukeireTypes: Array.isArray(c.ukeireTiles) ? c.ukeireTiles.length : (c.ukeireTypes || 0),
-                targetYakuName: c.targetYakuName || null
-              }));
+              const MAX_TOP_CANDS = 5;
+              let selectedCands = cands.slice(0, MAX_TOP_CANDS);
+              if (cands.length > MAX_TOP_CANDS) {
+                const mustInclude = [];
+                const mustTiles = new Set();
+                const pushMust = (cand) => {
+                  if (!cand || mustTiles.has(cand.discardTile) || mustInclude.length >= 3) return;
+                  mustTiles.add(cand.discardTile);
+                  mustInclude.push(cand);
+                };
+                // 空聴テンパイ候補（shantenAfter === 0 && totalUkeire === 0）は末尾ソートされるため最大2件まで確実に収録
+                let karatenCount = 0;
+                for (const cand of cands) {
+                  if (cand && cand.shantenAfter === 0 && cand.totalUkeire === 0) {
+                    pushMust(cand);
+                    karatenCount++;
+                    if (karatenCount >= 2) break;
+                  }
+                }
+                // 他家高脅威時は最安全守備候補（現物等）が上位5件から漏れていれば収録
+                if (
+                  defCtx &&
+                  Array.isArray(defCtx.highThreatSeats) &&
+                  defCtx.highThreatSeats.length > 0 &&
+                  typeof selectBestDefenseCandidate === 'function'
+                ) {
+                  const bestDef = selectBestDefenseCandidate(cands);
+                  if (bestDef) pushMust(bestDef);
+                }
+
+                const existingTiles = new Set(selectedCands.map((x) => x.discardTile));
+                const missingMust = mustInclude.filter((x) => !existingTiles.has(x.discardTile));
+                if (missingMust.length > 0) {
+                  const kept = selectedCands.slice();
+                  let dropCount = missingMust.length;
+                  for (let idx = kept.length - 1; idx >= 0 && dropCount > 0; idx--) {
+                    if (!mustTiles.has(kept[idx].discardTile)) {
+                      kept.splice(idx, 1);
+                      dropCount--;
+                    }
+                  }
+                  while (kept.length + missingMust.length > MAX_TOP_CANDS && kept.length > 0) {
+                    kept.pop();
+                  }
+                  selectedCands = kept.concat(missingMust).slice(0, MAX_TOP_CANDS);
+                }
+              }
+
+              const highThreats = (defCtx && Array.isArray(defCtx.highThreatSeats)) ? defCtx.highThreatSeats : [];
+
+              summary.topDiscardCandidates = selectedCands.map((c) => {
+                const isRedOut = Boolean(c.willReleaseRed || c.isRedDiscard);
+                const accList = Array.isArray(c.acceptanceTiles) ? c.acceptanceTiles : [];
+                const isKaraten = Boolean(c.shantenAfter === 0 && c.totalUkeire === 0);
+
+                let safetyFact = null;
+                try {
+                  if (defCtx && typeof evaluateSingleTileSafetyWithContext === 'function') {
+                    const sInfo = evaluateSingleTileSafetyWithContext(
+                      c.discardTile,
+                      isRedOut,
+                      Number.isInteger(c.omoteDoraLoss) ? c.omoteDoraLoss : null,
+                      defCtx
+                    );
+                    if (sInfo) {
+                      const rawBadge = String(sInfo.badge || '');
+                      const cleanTag = rawBadge.replace(/^[🛡️🔸⚠️🚨💥]+\s*/, '').trim();
+                      const isGenbutsu = highThreats.length > 0 && highThreats.every(
+                        (th) => th && th.genbutsuSet && th.genbutsuSet.has(c.discardTile)
+                      );
+                      safetyFact = {
+                        tier: sInfo.tier || 'mid',
+                        tag: cleanTag || (sInfo.tier || 'mid'),
+                        badge: rawBadge,
+                        isGenbutsu,
+                        visibleCount: defCtx.tableVisCounts ? Number(defCtx.tableVisCounts[c.discardTile] || 0) : 0
+                      };
+                    }
+                  }
+                } catch (_) {
+                  safetyFact = null;
+                }
+
+                const entry = {
+                  tile: fmtTile(c.discardTile, isRedOut),
+                  shantenAfter: c.shantenAfter,
+                  totalUkeire: c.totalUkeire,
+                  ukeireTypes: accList.length > 0
+                    ? accList.length
+                    : (Array.isArray(c.ukeireTiles) ? c.ukeireTiles.length : (c.ukeireTypes || 0)),
+                  keptYakuFact: (c.shantenAfter > 0 && c.keepsTargetYaku === true && !c.targetYakuWorsened && c.targetYakuName) ? c.targetYakuName : null,
+                  isKaratenZero: isKaraten,
+                  safetyFact
+                };
+
+                if (c.shantenAfter === 0) {
+                  const waitFacts = [];
+                  try {
+                    const isFuriten = Array.isArray(c.reasons) && c.reasons.some(
+                      (r) => r && (r.code === 'FURITEN' || (typeof REASON_CODES !== 'undefined' && REASON_CODES && r.code === REASON_CODES.FURITEN))
+                    );
+                    const hand13 = hand.slice();
+                    const cutPos = hand13.indexOf(c.discardTile);
+                    if (cutPos !== -1) hand13.splice(cutPos, 1);
+                    const redOverride = (isRedOut && typeof countSeatRedDora === 'function')
+                      ? Math.max(0, (countSeatRedDora(0, null, false).count || 0) - 1)
+                      : undefined;
+                    if (typeof calculateBestAgariScore === 'function') {
+                      for (const acc of accList) {
+                        if (!acc || !Number.isInteger(acc.tile) || !(acc.count > 0)) continue;
+                        const wTile = acc.tile;
+                        const baseScoreOpts = {
+                          seatRel: 0,
+                          handTiles: hand13,
+                          openMelds: Array.isArray(openMelds) ? openMelds : undefined,
+                          ankanTiles: Array.isArray(ankanTiles) ? ankanTiles : undefined,
+                          winTile: wTile,
+                          isRiichi: false,
+                          ignoreSituationalYaku: true,
+                          ignoreUraDora: true
+                        };
+                        if (redOverride !== undefined) {
+                          baseScoreOpts.redDoraCountOverride = redOverride;
+                        }
+                        const ronRes = calculateBestAgariScore(Object.assign({}, baseScoreOpts, { isRon: true }));
+                        const tsumoRes = calculateBestAgariScore(Object.assign({}, baseScoreOpts, { isRon: false }));
+                        const ronValid = Boolean(ronRes && ronRes.hasValidYaku);
+                        const tsumoValid = Boolean(tsumoRes && tsumoRes.hasValidYaku);
+                        waitFacts.push({
+                          tile: fmtTile(wTile, false),
+                          remainingCount: acc.count,
+                          isFuriten,
+                          damaRonPossible: Boolean(ronValid && !isFuriten),
+                          damaRonYakuNames: (ronValid && Array.isArray(ronRes.yakuList))
+                            ? ronRes.yakuList.map((y) => y.name)
+                            : [],
+                          damaRonHan: ronValid ? (ronRes.totalHan || 0) : 0,
+                          damaRonPoints: (ronValid && !isFuriten && ronRes.scoreInfo) ? (ronRes.scoreInfo.total || 0) : 0,
+                          tsumoPossible: tsumoValid,
+                          tsumoYakuNames: (tsumoValid && Array.isArray(tsumoRes.yakuList))
+                            ? tsumoRes.yakuList.map((y) => y.name)
+                            : [],
+                          tsumoHan: tsumoValid ? (tsumoRes.totalHan || 0) : 0,
+                          tsumoPoints: (tsumoValid && tsumoRes.scoreInfo) ? (tsumoRes.scoreInfo.total || 0) : 0
+                        });
+                      }
+                    }
+                  } catch (_) {}
+                  entry.waitFacts = waitFacts;
+                  if (Array.isArray(c.theoreticalWaits) && c.theoreticalWaits.length > 0) {
+                    const exhausted = c.theoreticalWaits
+                      .filter((w) => Number.isInteger(w) && (remCounts[w] || 0) <= 0)
+                      .map((w) => fmtTile(w, false));
+                    if (exhausted.length > 0) {
+                      entry.exhaustedWaitTiles = exhausted;
+                    }
+                  }
+                }
+
+                return entry;
+              });
             }
           }
-        }
-      } catch (_) {}
-      try {
-        if (typeof evaluateSelfLv3Advice === 'function') {
-          const lv3 = evaluateSelfLv3Advice({ respectBlind: true });
-          if (lv3 && lv3.available === true) {
-            const recTile = Number.isInteger(lv3.recommendedTile) ? lv3.recommendedTile : null;
-            summary.selfLv35Diagnosis = {
-              stance: lv3.stance || null,
-              stanceLabel: lv3.stanceLabel || null,
-              phase: lv3.phase || null,
-              recommendedTile: (recTile !== null && typeof formatSingleTileMpsz === 'function')
-                ? formatSingleTileMpsz(recTile, Boolean(lv3.recommendedIsRed))
-                : recTile,
-              riichiRecommended: Boolean(lv3.riichiRecommended),
-              riichiReason: lv3.riichiReason || '',
-              summaryText: lv3.summary || lv3.headline || ''
-            };
-          }
+
+          // 他家リーチ・脅威がある場合の客観的盤面守備事実（Fact のみ）
+          try {
+            if (defCtx && Array.isArray(defCtx.allThreatSeats) && defCtx.allThreatSeats.length > 0) {
+              const seatRelLabels = { 1: '下家', 2: '対面', 3: '上家' };
+              const countUnpassedSujiForThreat = (th) => {
+                if (!th || !th.genbutsuSet) return 18;
+                let unpassed = 0;
+                for (let suit = 0; suit < 3; suit++) {
+                  const b = suit * 9;
+                  for (let k = 0; k < 6; k++) {
+                    const low = b + k;
+                    const high = b + k + 3;
+                    if (!th.genbutsuSet.has(low) && !th.genbutsuSet.has(high)) {
+                      unpassed++;
+                    }
+                  }
+                }
+                return unpassed;
+              };
+              const uniqueHandTiles = [];
+              const seenHandTile = new Set();
+              for (const t of hand) {
+                if (Number.isInteger(t) && !seenHandTile.has(t)) {
+                  seenHandTile.add(t);
+                  uniqueHandTiles.push(t);
+                }
+              }
+              const commonTargetThreats = (Array.isArray(defCtx.highThreatSeats) && defCtx.highThreatSeats.length > 0)
+                ? defCtx.highThreatSeats
+                : defCtx.allThreatSeats;
+              const genbutsuTilesInHand = uniqueHandTiles
+                .filter((t) => commonTargetThreats.every((th) => th && th.genbutsuSet && th.genbutsuSet.has(t)))
+                .map((t) => fmtTile(t, willReleaseRedForTile(t)));
+
+              const threatSeats = defCtx.allThreatSeats.map((th) => ({
+                seat: th.seat,
+                seatLabel: seatRelLabels[th.seat] || `seat${th.seat}`,
+                threatType: th.threatType || null,
+                isSeatOya: Boolean(th.isSeatOya),
+                isRiichi: Boolean(th.isRiichi),
+                isOpenRiichi: Boolean(th.isOpenRiichi),
+                meldCount: Number(th.meldCount || 0),
+                remainingSujiCount: countUnpassedSujiForThreat(th),
+                genbutsuInHand: uniqueHandTiles
+                  .filter((t) => th && th.genbutsuSet && th.genbutsuSet.has(t))
+                  .map((t) => fmtTile(t, willReleaseRedForTile(t)))
+              }));
+              const highList = threatSeats.filter((ts) => ts.threatType === 'riichi' || ts.threatType === 'furo_high');
+              const riichiList = highList.filter((ts) => ts.isRiichi);
+              const focusList = riichiList.length > 0 ? riichiList : (highList.length > 0 ? highList : threatSeats);
+              const remainingSujiCount = focusList.length > 0
+                ? Math.min(...focusList.map((ts) => ts.remainingSujiCount))
+                : 18;
+
+              summary.defenseContextFacts = {
+                riichiCount: defCtx.allThreatSeats.filter((th) => th && th.isRiichi).length,
+                highThreatCount: Array.isArray(defCtx.highThreatSeats) ? defCtx.highThreatSeats.length : 0,
+                totalSujiCount: 18,
+                remainingSujiCount,
+                genbutsuTilesInHand,
+                threatSeats
+              };
+            }
+          } catch (_) {}
         }
       } catch (_) {}
       return summary;
@@ -49728,8 +50408,8 @@
         ? modeOverride
         : getLlmConsultMode();
       const ctxJson = buildAgentContext(0, 'json');
+      const aux = _collectSelfExplainSummaryForLlm();
       if (mode === 'explain') {
-        const aux = _collectSelfExplainSummaryForLlm();
         const explainPayload = Object.assign({}, ctxJson, {
           consultMode: 'explain_1position',
           selfAnalysisSummary: aux
@@ -49741,11 +50421,15 @@
           context: explainPayload
         };
       }
+      const discardPayload = Object.assign({}, ctxJson, {
+        consultMode: 'discard_second_opinion',
+        selfAnalysisSummary: aux
+      });
       return {
         mode: 'discard',
         systemPrompt: DEFAULT_SECOND_OPINION_SYSTEM_PROMPT,
-        userPrompt: String(_llmHostConfig.userPrompt || DEFAULT_LLM_USER_PROMPT).replace('{{CONTEXT}}', JSON.stringify(ctxJson)),
-        context: ctxJson
+        userPrompt: String(_llmHostConfig.userPrompt || DEFAULT_LLM_USER_PROMPT).replace('{{CONTEXT}}', JSON.stringify(discardPayload)),
+        context: discardPayload
       };
     }
 
@@ -49920,7 +50604,7 @@
         box.classList.remove('hidden');
         if (meta) meta.textContent = `${isExplain ? '1局面解説' : '打牌相談'} / ${prov} / ${mdl} 問合せ中...`;
         body.innerHTML = isExplain
-          ? `<div class="text-indigo-300 flex items-center gap-2"><span class="animate-spin">⏳</span> 自家視点のマスク済み局面データと診断サマリを送信し、4段構成の1局面解説を生成しています...</div>`
+          ? `<div class="text-indigo-300 flex items-center gap-2"><span class="animate-spin">⏳</span> 自家視点のマスク済み局面データと確定事実サマリ（向聴・待ち別成立役・安全度）を送信し、4段構成の1局面解説を生成しています...</div>`
           : `<div class="text-indigo-300 flex items-center gap-2"><span class="animate-spin">⏳</span> 自家視点の視点マスク済みJSON (buildAgentContext(0, 'json')) を送信し、個別読みと手順判断を解析しています...</div>`;
         if (typeof syncRightAiLlmMirrorUI === 'function') syncRightAiLlmMirrorUI();
         if (btn) btn.disabled = true;
@@ -49934,7 +50618,7 @@
             apiKey: getActiveLlmApiKey(prov),
             systemPrompt: msgBundle.systemPrompt,
             userPrompt: msgBundle.userPrompt,
-            maxTokens: isExplain ? 1200 : null,
+            maxTokens: isExplain ? 8192 : null,
             timeoutSec: _llmHostConfig.timeoutSec,
             responseParser: isExplain ? parseLlmExplainResponse : parseLlmDecisionJson
           });
@@ -50168,7 +50852,7 @@
         const isHybridSeat = (mode === 2 && llmFreqNow === 'opening_policy');
         let seatModeHeaderLabel = modeNames[mode];
         if (isHybridSeat) {
-          seatModeHeaderLabel = '🤖 ハイブリッド（配牌LLM→Lv.2）';
+          seatModeHeaderLabel = '🤖 ハイブリッド（配牌LLM→Lv.3/3.5）';
         } else if (mode === 1 && seatLv2Mode === 'casual_weak') {
           seatModeHeaderLabel = '🌱 やさしい（入門向け）';
         } else if (mode === 1 && seatLinearLv === 3 && seatAllowDet) {
@@ -50197,7 +50881,7 @@
             ? ` / 狙い: ${policyGroupLabelMap[seatPol.targetGroup] || seatPol.targetGroup}`
             : '';
           const polBadgeHtml = isFbPol
-            ? `<span class="agent-thought-badge agent-badge-amber font-mono">⚠️ フォールバック: ${escapeHtmlForAgentUI(seatPol.fallbackReasonCode || (th && th.reasonCode) || 'AG-FALLBACK')} → Lv.2静的</span>`
+            ? `<span class="agent-thought-badge agent-badge-amber font-mono">⚠️ フォールバック: ${escapeHtmlForAgentUI(seatPol.fallbackReasonCode || (th && th.reasonCode) || 'AG-FALLBACK')} → Lv.3/3.5静的</span>`
             : `<span class="agent-thought-badge agent-badge-indigo font-mono">🤖 LLM確定方針 (${escapeHtmlForAgentUI((th && th.provider) || 'llm')})</span>`;
           hybridPolicyBannerHtml = `
             <div class="agent-policy-subcard rounded-lg px-2 py-1.5 flex flex-col gap-0.5">
