@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>東雲牌譜ベンチ（Shinonome PaifuBench）｜麻雀 複合シャンテン数・一局IF・LLM研究シミュレータ</title>
+  <title>東雲牌譜ベンチ（Shinonome PaifuBench）｜古典ゲーム×決定論コア・3段LLMベンチマーク＆麻雀研究道場</title>
   <link rel="stylesheet" href="./assets/style.css">
 </head>
 <body>
@@ -24,13 +24,29 @@
 
   <main class="container">
     <section class="hero" aria-labelledby="hero-title">
-      <p class="hero-eyebrow">麻雀 複合シャンテン数・一局IF・LLM研究シミュレータ（v3.32）</p>
+      <p class="hero-eyebrow">古典ゲーム×決定論コア｜3段LLMベンチマーク ＆ 麻雀研究道場（v3.32）</p>
       <h1 id="hero-title">東雲牌譜ベンチ（Shinonome PaifuBench）</h1>
       <p class="hero-lead">
-        自分の思考を鍛える、1人用の麻雀練習・研究ベンチ（道場）。広告なし・登録不要・ブラウザ0秒起動。東風・半荘対局、詳細ルール設定、内蔵線形AI、全28役複合向聴数＆見かけ残りvs実山の静的解析、1打振り返り、一局IF反復まで今すぐ試せる無料Web版（FREE）と、操作説明書・設計の考え方・LAB技術資料の試食をまとめた公式ガイドです。
+        動物行動学や発達心理学で「安全な砂場での予行演習・自己点検」と位置づけられる『遊び』の構造を使い、人間と生成AI（LLM）の思考のクセを観察・検証する拠点です。広告なし・登録不要・ブラウザ0秒起動の麻雀練習・研究ベンチ無料Web版（FREE）を中核に、公式ガイド（全4冊）と3段の古典ゲームベンチマーク（コネクトフォー／ヨット／日本式麻雀）の設計資料をまとめています。
       </p>
       <div class="hero-actions">
-        <a class="btn btn-primary" href="./app/free.html" target="_blank" rel="noopener">▶ 無料Web版をひらく</a>
+        <a class="btn btn-primary" href="./app/free.html" target="_blank" rel="noopener">▶ 無料Web版（麻雀）をひらく</a>
+        <a class="btn btn-secondary" href="./04-lab/index.html">▶ 第4冊：実験室・設計資料</a>
+        <a class="btn btn-secondary" href="https://zenn.dev/sinonomelab202" target="_blank" rel="noopener noreferrer">▶ 技術検証連載（Zenn）</a>
+      </div>
+    </section>
+
+    <section class="full-box" aria-labelledby="premise-title">
+      <h2 id="premise-title" class="full-box-title">この拠点の前提：なぜ古典ゲームで知能を測るのか（3段の物差しと2つの入口）</h2>
+      <p>
+        失敗しても実害のないルールという砂場の上では、汎用知能がどこで引っかかり、どう迷い、どう誤認するかが露わになります。古典ゲームは人間に向ければ自分の型を確かめる「道場」になり、AIに向ければ認知の断層を映す「ベンチマーク（物差し）」になります。<br>
+        <strong>3段の物差し</strong>：<strong>Tier 1A コネクトフォー</strong>（2D空間・重力・禁止制約と踏み台回避）／ <strong>Tier 2 ヨット</strong>（確率分岐・厳密DP期待値と「あきらめ」の判断）／ <strong>Tier 4 日本式麻雀</strong>（136枚保存則・不完全情報下での複合計算と攻守切替）。<br>
+        <strong>目的別の入口</strong>：麻雀の練習・研究ツールを触りに来た方は<strong>無料Web版・第0〜3冊</strong>へ。LLMの評価手法・決定論コアとの責務分離・実測ログを見に来た方は<strong>第4冊・Zenn技術連載・note（読み物／全体地図）</strong>からご覧ください。
+      </p>
+      <div class="cta-row">
+        <a class="btn btn-secondary" href="./01-primer/index.html">▶ 麻雀ツールから入る（第1冊）</a>
+        <a class="btn btn-secondary" href="./04-lab/index.html">▶ AI検証・設計論から入る（第4冊）</a>
+        <a class="btn btn-secondary" href="https://note.com/charm_badger2797" target="_blank" rel="noopener noreferrer">▶ エッセイ・全体地図（note）</a>
       </div>
     </section>
 
@@ -81,9 +97,9 @@
       <h2 id="full-edition-title" class="full-box-title">完全2段構成：無料Web版（FREE）と オールインパック「LAB」（v3.32）</h2>
       <p>
         <strong>FREE（0円・GitHub Pages）</strong>：東風・半荘対局、詳細ルール、内蔵線形AI（Lv.1〜Lv.3.5）、全28役複合向聴数＆静的解析、1打振り返り、一局IF反復を開放した、登録不要・0秒起動の揮発対局版です（保存庫・複数局一括読込は非搭載）。<br>
-        <strong>LAB（BOOTH単一商品・ZIP中身100%同一のオールインパック）</strong>：オフライン単一HTML 2本（全機能版 <code>mahjong_analyzer_pro.html</code> ＋ 普段打ちスッキリ版 <code>mahjong_analyzer_standard.html</code>）、盤面エディタ（<code>?</code>編集・<code>QZ1-</code>何切る作問）、ローカル保存庫・系譜管理・複数局一括読込、外部／ローカルLLM連携に加え、Node.js直叩き用純粋コア（<code>core_engine.js</code>）・最小起動サンプル・AI技術資料5本（<code>01</code>〜<code>05</code>）・専用EULA補遺をすべて収録しています。<br>
+        <strong>LAB（BOOTH単一商品・ZIP中身100%同一のオールインパック）</strong>：オフライン単一HTML 2本（全機能版 <code>mahjong_analyzer_pro.html</code>［OpenRouter含む5プロバイダLLM連携・GUIミニベンチ搭載］＋ 普段打ちスッキリ版 <code>mahjong_analyzer_standard.html</code>）、盤面エディタ（<code>?</code>編集・<code>QZ1-</code>何切る作問）、ローカル保存庫・系譜管理・複数局一括読込に加え、Node.js直叩き用純粋コア（<code>core_engine.js</code>）・最小起動サンプル・AI技術資料5本（<code>01</code>〜<code>05</code>）・3段ベンチCLI＆サブ検証環境（麻雀 <code>scripts/</code>・ヨット <code>yacht/</code>・コネクトフォー <code>connect4/</code> 各CLI/プローブ/単一HTML）・専用EULA補遺をすべて収録しています。<br>
         <strong>ライセンス区分（BOOST対応）</strong>：<strong>個人・学生ライセンス：3,000円（税込）</strong>（購入者ご本人1名・管理端末無制限）／ <strong>法人・研究室・応援ライセンス：10,000円（税込）</strong>（同一研究室・同一部署・小規模チーム5〜10名程度または1研究室単位で共有許諾。機能・無保証・サポート境界は同一）。<br>
-        <span class="note-text">※旧 PRO 版をご購入済みの方は、追加料金なしで本 LAB パック一式をそのまま再ダウンロードいただけます。</span>
+        <span class="note-text">※旧 PRO 版および既存 LAB をご購入済みの方も、追加料金なしで本 3段ベンチCLI同梱版 ZIP 一式をそのまま再ダウンロードいただけます。</span>
       </p>
       <div class="cta-row">
         <a class="btn btn-secondary" href="https://sinonomelab202.booth.pm/items/9221572" target="_blank" rel="noopener noreferrer">▶ LAB オールインパック BOOTH 配布ページ（3,000円 / 10,000円）</a>
