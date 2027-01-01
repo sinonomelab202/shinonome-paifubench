@@ -521,48 +521,41 @@ const core = createMahjongCoreEngine();</code></pre>
       <!-- 試食4 -->
       <h3>6-4. 【試食④】<code>EULA_LAB_ADDENDUM</code> の OK / NG 境界表</h3>
       <p>
-        LAB は<strong>中身 100% 同一の単一 ZIP</strong> を 2 つのライセンス区分（いずれも BOOTH 標準の BOOST 対応）で提供します。価格差は<strong>共有許諾範囲および応援枠の違い</strong>のみであり、機能・同梱物・無保証（AS-IS）・サポート境界・再配布禁止ラインは完全に同一です。
+        LAB は<strong>中身 100% 同一の単一 ZIP</strong> を、個人・法人・研究室すべて共通の<strong>10,000円 1本統合枠（BOOTH 標準の BOOST 対応）</strong>で提供します。純粋コアと 3段ベンチ CLI 群は GitHub（MIT OSS）で無償公開済みであり、本パックの対価対象はオフライン HTML 2本・AI技術資料 5本・一括保管庫 ZIP・研究応援（Patronage）です。
       </p>
 
       <div class="table-wrap">
         <table>
           <thead>
             <tr>
-              <th>区分・確認項目</th>
-              <th>個人・学生ライセンス<br>（3,000円・税込）</th>
-              <th>法人・研究室・応援ライセンス<br>（10,000円・税込）</th>
+              <th>項目</th>
+              <th>個人・法人・研究室 共通枠（10,000円・税込・1本統合）</th>
             </tr>
           </thead>
           <tbody>
             <tr>
               <td class="col-nowrap"><strong>対象・共有範囲</strong></td>
-              <td>購入者ご本人（1名）のみ。<br>ご本人管理の端末であればインストール台数無制限。<br><span class="note-text">※旧 PRO 購入者は無償再 DL で等価合流。</span></td>
-              <td>企業 R&amp;D・大学研究室・任意団体・応援スポンサー向け。<br><strong>同一研究室・同一部署・小規模チーム（目安 5〜10 名程度または 1 研究室単位）</strong>内での共有を許諾。</td>
+              <td>個人・法人・大学研究室・任意団体すべて共通。<br>購入者ご本人管理の端末での無制限利用に加え、<strong>同一研究室・同一部署・小規模チーム（目安 5〜10 名程度または 1 研究室単位）</strong>内での共有・経費処理を許諾。<br><span class="note-text">※旧 PRO 版・旧 3,000円枠のご購入者も追加料金なしで再 DL・等価合流いただけます。</span></td>
             </tr>
             <tr>
-              <td class="col-nowrap"><span class="mark-yes">OK</span> <strong>ローカル開発・実験</strong></td>
-              <td colspan="2">管理端末内での <code>core_engine.js</code> 直叩き（Node.js / CLI / MCP / ローカル LLM 連携）、ベンチマーク実行、ローカル改変。および技術資料・Spec v1.2 の設計思想を参考にした別言語（Python / Rust / C++ 等）での独自再実装。</td>
+              <td class="col-nowrap"><span class="mark-yes">OK</span> <strong>純粋コア ＆ 3段ベンチ CLI（MIT OSS）</strong></td>
+              <td><code>core_engine.js</code> および 3段ベンチ CLI 群（<code>mahjong-bench</code> / <code>yacht-bench</code> / <code>connect4-bench</code>）は GitHub にて <strong>MIT ライセンス</strong> で無償公開済み。改変・再配布・公開リポジトリへの組み込み・自作ベンチや論文への活用を含め自由に利用可能。</td>
             </tr>
             <tr>
               <td class="col-nowrap"><span class="mark-yes">OK</span> <strong>成果物の公開・商用利用</strong></td>
-              <td colspan="2">ベンチマーク計測結果、統計・グラフ、検証記事、論文、解説動画、抽出局面シード（Spec v1.2 / ST317 / QZ1 ※他者著作物規約遵守）、および <strong>LAB 資材本体を含まない自作スクリプト・評価ハーネス単体</strong>の公開・商用利用は完全自由。</td>
+              <td>ベンチマーク計測結果、統計・グラフ、検証記事、論文、解説動画、抽出局面シード（Spec v1.2 / ST317 / QZ1 ※他者著作物規約遵守）の公開・商用利用は完全自由。</td>
             </tr>
             <tr>
-              <td class="col-nowrap"><span class="mark-no">NG</span> <strong>再配布・公開リポ同梱</strong></td>
-              <td colspan="2"><strong>両区分共通で禁止</strong>：<code>core_engine.js</code>（改変版および機械的翻訳・逐語翻案コードを含む）・同梱 HTML 本体・技術資料（<code>01</code>〜<code>05</code>）の全部または一部を GitHub 等の公開リポジトリ・Web サイト・SNS へアップロード・再配布・譲渡・転売すること。<br><span class="note-text">※再現コード公開時は LAB 資材を同梱せず、利用者各自が正規入手した <code>core_engine.js</code> を配置する構成としてください。</span></td>
-            </tr>
-            <tr>
-              <td class="col-nowrap"><span class="mark-no">NG</span> <strong>公開 SaaS / API 組込み</strong></td>
-              <td colspan="2"><strong>両区分共通で禁止</strong>：本コアを Web アプリ、公開 API、公開 SaaS、オンライン対戦・解析 Bot 等のバックエンドとして稼働させ、不特定多数の第三者へ提供すること（必要な場合は別途協議）。</td>
+              <td class="col-nowrap"><span class="mark-no">NG</span> <strong>HTML 本体 ＆ 技術資料の再配布</strong></td>
+              <td><strong>禁止</strong>：オフライン単一 HTML 本体 2 本（PRO / STANDARD）および技術設計資料一式（<code>01</code>〜<code>05</code>）の全部または一部を GitHub 等の公開リポジトリ・Web サイト・SNS へアップロード・再配布・譲渡・転売すること、および上記 HTML 本体を公開 Web サービス・公開 SaaS へ組み込んで提供すること。<br><span class="note-text">※同梱規約（EULA補遺）に旧版時点の「コア・CLI再配布禁止」表記が残る場合でも、純粋コアと 3段ベンチ CLI 群については GitHub 公開版の MIT ライセンスが優先適用されます。</span></td>
             </tr>
             <tr>
               <td class="col-nowrap"><span class="mark-no">NG</span> <strong>範囲外の共有</strong></td>
-              <td>複数名での共有は不可。</td>
-              <td>許諾範囲（同一研究室・同一部署・小規模チーム）を超えた外部組織等への共有は不可。</td>
+              <td>許諾範囲（同一研究室・同一部署・小規模チーム）を超えた外部組織等への HTML 本体・技術資料の共有は不可。</td>
             </tr>
             <tr>
               <td class="col-nowrap"><strong>保証・サポート境界</strong></td>
-              <td colspan="2"><strong>両区分共通で現状有姿（AS-IS）・無保証・原則サポート対象外</strong>。Node.js・外部／ローカル LLM の環境構築、独自スクリプトのデバッグ、コア内部ロジックの個別カスタマイズ相談はサポート対象外です。</td>
+              <td><strong>現状有姿（AS-IS）・無保証・原則サポート対象外</strong>。ワンオペ＋AI の個人研究アーカイブのため、環境構築や個別カスタマイズ相談はサポート対象外です。</td>
             </tr>
           </tbody>
         </table>
@@ -570,40 +563,37 @@ const core = createMahjongCoreEngine();</code></pre>
     </section>
 
     <!-- ============================================================ -->
-    <section id="sec-7">
-      <h2>7. クレジット ＆ 入手案内（v3.32・FREE / LAB 2段構成）</h2>
-
-      <div class="callout">
-        <p class="callout-title">クレジット・著作権表記</p>
-        <p>
-          <strong>制作・著作</strong>：東雲研究所 チームサカモト / 東雲六字（しののめ むつき / Shinonome Mutsuki）
-        </p>
-      </div>
-
-      <div class="info-grid">
-        <div class="info-box">
-          <h4>無料Web版（FREE・0円）</h4>
-          <p>
-            広告なし・登録不要・ブラウザ0秒起動の揮発対局版。東風・半荘対局、詳細ルール設定、内蔵線形AI（Lv.1〜Lv.3.5）、全28役複合向聴数＆見かけ残りvs実山の静的解析、1打振り返り、一局IF反復、共有URL観戦・何切る回答を今すぐ試せます（保存庫・複数局一括読込は非搭載）。
-          </p>
-          <p>
-            <a class="btn btn-primary" href="../app/free.html" target="_blank" rel="noopener">▶ 無料Web版をひらく</a>
-          </p>
+      <section id="sec-7">
+        <h2>7. クレジット ＆ 入手案内（v3.32・3レーン構成）</h2>
+        <div class="callout">
+          <p class="callout-title">クレジット・著作権表記</p>
+          <p><strong>制作・著作</strong>：東雲研究所 チームサカモト / 東雲六字（しののめ むつき / Shinonome Mutsuki）</p>
         </div>
-
-        <div class="info-box">
-          <h4>LAB（オールインパック・BOOTH単一商品）</h4>
-          <p>
-            中身100%同一のZIPパッケージ：オフライン単一HTML 2本（全機能版 <code>pro.html</code> ＋ 普段打ちスッキリ版 <code>standard.html</code>）、盤面エディタ＆保存庫＆複数局読込＆外部/ローカルLLM連携、Node.js純粋コア（<code>core_engine.js</code>）＋起動サンプル、AI技術資料5本（<code>01</code>〜<code>05</code>）、EULA補遺をすべて収録。<br>
-            <strong>個人・学生：3,000円（税込・BOOST可）</strong> ／ <strong>法人・研究室・応援：10,000円（税込・BOOST可）</strong><br>
-            <span class="note-text">※旧 PRO 版をご購入済みの方は追加料金なしで再ダウンロードいただけます。</span>
-          </p>
-          <p>
-            <a class="btn btn-secondary" href="https://sinonomelab202.booth.pm/items/9221572" target="_blank" rel="noopener noreferrer">▶ LAB BOOTH 配布ページへ</a>
-          </p>
+        <div class="info-grid">
+          <div class="info-box">
+            <h4>無料Web版（FREE・0円）</h4>
+            <p>広告なし・登録不要・ブラウザ0秒起動の揮発対局版。東風・半荘対局、詳細ルール設定、内蔵線形AI（Lv.1〜Lv.3.5）、全28役複合向聴数＆静的解析、1打振り返り、一局IF反復を今すぐ試せます。</p>
+            <p><a class="btn btn-primary" href="../app/free.html" target="_blank" rel="noopener">▶ 無料Web版をひらく</a></p>
+          </div>
+          <div class="info-box">
+            <h4>公開OSS：3段の物差し（GitHub・MIT / 0円）</h4>
+            <p>追試・再現性確保のため、純粋コア v3.32.0 と 3段ベンチマーク CLI 群を機能凍結アーカイブ（AS-IS）として無償公開しています。</p>
+            <p>
+              <a class="btn btn-secondary" href="https://github.com/sinonomelab202/connect4-bench" target="_blank" rel="noopener noreferrer">▶ Tier 1A: Connect4</a>
+              <a class="btn btn-secondary" href="https://github.com/sinonomelab202/yacht-bench" target="_blank" rel="noopener noreferrer">▶ Tier 2: Yacht</a>
+              <a class="btn btn-secondary" href="https://github.com/sinonomelab202/mahjong-bench" target="_blank" rel="noopener noreferrer">▶ Tier 4: Mahjong CLI &amp; Core</a>
+            </p>
+          </div>
+          <div class="info-box">
+            <h4>LAB（研究アーカイブ・BOOTH 10,000円 1本統合）</h4>
+            <p>オフライン単一HTML 2本（<code>pro.html</code> ＋ <code>standard.html</code>）、AI技術資料5本（<code>01</code>〜<code>05</code>）、および上記公開OSSを含む一括保管庫 ZIP 兼 研究応援（Patronage）パック。<br><strong>個人・法人・研究室 共通枠：10,000円（税込・BOOST可）</strong><br><span class="note-text">※旧 PRO 版・旧 3,000円枠をご購入済みの方は追加料金なしで再ダウンロードいただけます。</span></p>
+            <p>
+              <a class="btn btn-secondary" href="https://sinonomelab202.booth.pm/items/9221572" target="_blank" rel="noopener noreferrer">▶ LAB BOOTH 配布ページへ</a>
+              <a class="btn btn-secondary" href="https://github.com/sponsors/sinonomelab202" target="_blank" rel="noopener noreferrer">▶ GitHub Sponsors</a>
+            </p>
+          </div>
         </div>
-      </div>
-    </section>
+      </section>
 
     <nav class="pager" aria-label="前後の冊子">
       <a class="pager-link" href="../03-thinking/index.html">
